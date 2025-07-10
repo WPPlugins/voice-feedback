@@ -1,0 +1,78 @@
+=== Voice Feedback – Voice Recorder Plugin for Audio Feedback ===
+Contributors: bplugins, abuhayat, shehabulislam, freemius  
+Tags: voice message, voice recording, user feedback, audio feedback
+Requires at least: 6.5+
+Tested up to: 6.8.1
+Stable tag: 1.0.0
+Requires PHP: 7.1
+License: GPLv3 or later
+License URI: http://www.gnu.org/licenses/gpl-3.0.html
+Let users record and send voice feedback on your WordPress site. A simple voice recorder plugin with playback, re-record, and admin voice library.
+== Description ==
+**Voice Feedback – #1 Voice Recorder Plugin for Collecting Audio Feedback in WordPress**
+[Voice Feedback](https://bplugins.com/products/voice-feedback/) | [Pricing](https://bplugins.com/products/voice-feedback/#pricing) | [Support](https://bplugins.com/support/)
+https://youtu.be/Z7yfMWb4jAI
+[Voice Feedback](https://bplugins.com/products/voice-feedback/) makes it easy for visitors to leave audio feedback on your WordPress site. They can simply record their voice—no login or personal details needed.
+The plugin adds a voice recording field to your site using a floating drawer, block, or shortcode. All voice messages are saved in the admin panel, where you can listen to them, manage, or delete as needed.
+Perfect for blogs, portfolios, education sites, product pages, or any website where collecting user feedback matters.
+=== Key Features ===
+- **Voice Recording Field for Users** – Visitors can record their voice directly from your site without needing an account.
+- **Review Before Submit** – Users can play back their message before sending and re-record if needed.
+- **Voice Library (Admin Panel)** – All submitted voice messages are stored in an organized dashboard.
+- **Playback and Management** – Admins can listen to each voice recording and delete them if necessary.
+- **Customizable UI** – Modify drawer appearance with options for typography, padding, border radius, and more.
+- **Multiple Display Options** – Automatically shows a voice feedback drawer site-wide, or add specific instances via block or shortcode.
+- **Lightweight and Secure** – No personal data is collected; focused only on voice-based user interaction.
+=== Embed Options ===
+- **Global Drawer Button** – Appears on all pages by default. Easily toggle on/off via the settings page.
+- **Gutenberg Block** – Add a “Voice Feedback” block to any post or page.
+- **Shortcode Support** – Generate shortcodes for custom placement. Create and manage them from the Voice Library menu.
+=== Settings & Controls===
+- Drawer visibility toggle
+- Drawer button customization (text, padding, typography)
+- Responsive design for mobile and desktop
+- Easy-to-use admin interface
+=== Ideal Use Cases ===
+- Collect **user voice feedback** and suggestions
+- Add **audio comment** or  **voice comments** capability to blog posts
+- Enable clients to send **quick voice updates**
+- Get spoken UX feedback or testimonials
+- Use as a **voice feedback generator** tool
+- Receive spoken suggestions or bug reports
+=== Upcoming Features ===
+- Contact form integration with voice field
+- Integration with project/task management tools
+=== Check out our other WordPress Plugins ===
+- [HTML5 Audio Player](https://bplugins.com/products/html5-audio-player/) – Best audio player plugin for WordPress.
+- [PDF Poster](https://bplugins.com/products/pdf-poster/) – A fully-featured PDF Viewer Plugin for WordPress.
+- [StreamCast](https://bplugins.com/products/streamcast-radio-player/) – A fully-featured Radio Player Plugin for WordPress.
+- [3D Viewer](https://bplugins.com/products/3d-viewer/) – Display interactive 3D models on the webs.
+== Installation ==
+1. Upload the plugin folder to the `/wp-content/plugins/` directory, or install from the Plugins directory.
+2. Activate the plugin.
+3. A voice feedback drawer will appear automatically on your site.
+4. Visit **Voice Library → Settings** to customize or disable the drawer.
+5. Use the **Gutenberg block** or generate a **shortcode** from the admin to place on specific pages.
+== Frequently Asked Questions ==
+= Does this plugin collect personal data? =  
+No. It only records the voice message. No name, email, or contact information is collected.
+= Where can I access submitted recordings? =  
+All voice recordings are stored in the **Voice Library** admin menu, where you can play or delete them.
+= Can I turn off the floating voice drawer? =  
+Yes. Go to **Voice Library → Settings** and disable the drawer with a single toggle.
+= How do I add the voice feedback to a specific post or page? =  
+Use the **Voice Feedback** block in Gutenberg or copy the shortcode from **Voice Library → Voice Feedbacks**.
+= Is it compatible with all WordPress themes? =  
+Yes. It works with all modern, well-coded themes.
+== Screenshots ==
+1. Voice Feedback drawer on frontend  
+2. User voice recording interface  
+3. Admin voice library with playback  
+4. Block editor showing Voice Feedback block  
+5. Settings panel for customization  
+== Changelog ==
+= 1.0.0 =  
+* Initial release with core features: drawer, block, shortcode, admin library, and basic customization.
+== Upgrade Notice ==
+= 1.0.0 =  
+First release. Enables site visitors to record and submit voice feedback.

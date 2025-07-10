@@ -1,0 +1,53 @@
+#voice-feedback-wrapper {
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 16px;
+  border: 2px solid #25d366;
+  border-radius: 12px;
+  background-color: #f0fdf4;
+  font-family: sans-serif;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#waveform {
+  margin-bottom: 16px;
+  height: 80px;
+  background-color: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.feedback-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rec-btn {
+  flex: 1 1 45%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  background-color: #25d366;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.rec-btn:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+.rec-btn:hover:not(:disabled) {
+  background-color: #1da851;
+}
+
+#audioPlayback {
+  width: 100%;
+  margin-top: 16px;
+  border: none;
+}
