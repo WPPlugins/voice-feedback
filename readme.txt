@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, shehabulislam, taninrahman, freemius
 Tags: voice message, voice recording, user feedback, audio feedback, audio recording
 Requires at least: 6.5+
 Tested up to: 6.8
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -125,6 +125,9 @@ Yes. It works with all modern, well-coded themes.
 6. Collected Voice Feedbacks
 
 == Changelog ==
+
+= 1.0.2 = 
+* Fixed Issue
 
 = 1.0.1 = 
 * Updated with new features

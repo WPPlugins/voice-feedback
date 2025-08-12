@@ -3,7 +3,7 @@
 /**
  * Plugin Name:   Voice Feedback 
  * Description:   Send Voice feedback to the site admin on the go. User can embed the voice feedback form in the contact form by shortcode. 
- * Version:       1.0.1
+ * Version:       1.0.2
  * Author:        bPlugins
  * Author URI:    https://bplugins.com
  * License:       GPLv3
@@ -27,7 +27,7 @@ if ( function_exists( 'vf_fs' ) ) {
 } else {
     define( 'BPLVF_DIR_PATH', plugin_dir_path( __FILE__ ) );
     define( 'BPLVF_DIR_URL', plugin_dir_url( __FILE__ ) );
-    define( 'BPLVF_VERSION', "1.0.1" );
+    define( 'BPLVF_VERSION', "1.0.2" );
     define( 'BPLVF_HAS_FREE', 'voice-feedback/voice-feedback.php' === plugin_basename( __FILE__ ) );
     define( 'BPLVF_HAS_PRO', 'voice-feedback-pro/voice-feedback.php' === plugin_basename( __FILE__ ) );
     if ( !function_exists( 'vf_fs' ) ) {
