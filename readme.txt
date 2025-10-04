@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, shehabulislam, taninrahman, freemius
 Tags: voice message, voice recording, user feedback, audio feedback, audio recording
 Requires at least: 6.5+
 Tested up to: 6.8
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -14,7 +14,7 @@ Let users record and send voice feedback on your WordPress site. A simple voice 
 
 **Voice Feedback – #1 Voice Recorder Plugin for Collecting Audio Feedback in WordPress**
 
-[Voice Feedback](https://bplugins.com/products/voice-feedback/) | [Pricing](https://bplugins.com/products/voice-feedback/#pricing) | [Support](https://bplugins.com/support/)
+[Voice Feedback](https://bplugins.com/products/voice-feedback/) | [Pricing](https://bplugins.com/products/voice-feedback/pricing/) | [Support](https://bplugins.com/support/)
 
 https://youtu.be/Z7yfMWb4jAI
 
@@ -115,16 +115,24 @@ Use the **Voice Feedback** block in Gutenberg or copy the shortcode from **Voice
 = Is it compatible with all WordPress themes? =  
 Yes. It works with all modern, well-coded themes.
 
+= Where do I report security bugs found in this plugin? =
+Please report security bugs found in the source code of the Voice Feedback plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb645-ef15-4628-91b6-de61c8ef0e78). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
+
 == Screenshots ==
 
-1. Voice Feedback Shortcodes Page  
-2. Voice Feedback Settings Page  
-3. Voice feedback Gutenberg Block 
-4. Gutentberg Block Settings  
-5. Voice Feedback Preview  
-6. Collected Voice Feedbacks
+1. Collected Users Feedbacks - Voice Library 
+2. Preview Voice Feedback
+3. Voice Feedback ShortCodes 
+4. Add New Voice Feedback ShortCode
+5. Global Settings Page  
+6. Voice Feedback Gutenberg Block 
+7. Block Settings  
 
 == Changelog ==
+
+= 1.0.3 = 
+* Fixed Vurnability Issues
 
 = 1.0.2 = 
 * Fixed Issue

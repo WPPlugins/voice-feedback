@@ -18,14 +18,16 @@
   "attributes": {
     "alignment": {
       "type": "string",
-      "default": "left"
+      "default": "center"
     },
     "voiceFeedback": {
       "type": "object",
       "default": {
-        "isDrawerForGlobal": false,
+        "applyGlobally": false,
         "startRecordingText": "Send Voice Feedback",
-        "stopRecording": "⏹️ Stop"
+        "stopRecording": "⏹️ Stop",
+        "isScreenRecord": false,
+        "startScreenRecordingText": "Start Screen Recording"
       }
     },
     "container": {
@@ -83,26 +85,69 @@
     "drawer": {
       "type": "object",
       "default": {
-        "bgColor": "#ffffff",
+        "colors": {
+          "bgColor": "#25d366",
+          "color": "#ffffff"
+        },
         "drawerHeadline": "Voice Feedback",
         "drawerHeadlineTypo": {
-          "fontCategory": "serif",
-          "fontFamily": "default",
           "fontSize": {
-            "desktop": "20px",
+            "desktop": 20,
             "tablet": 16,
             "mobile": 16
           },
           "fontVariant": 400,
           "fontWeight": 400,
-          "letterSpace": "1px",
-          "lineHeight": "20px",
+          "letterSpace": "0px",
+          "lineHeight": 1,
           "textDecoration": "none",
-          "textTransform": "none",
-          "color": "#ffffff"
+          "textTransform": "none"
         },
         "spaceFromBottom": 30,
         "drawerPosition": "right"
+      }
+    },
+    "recordingTabs": {
+      "type": "object",
+      "default": {
+        "inactiveRecordingTab": {
+          "bgColor": "#ffffff",
+          "color": "#25d366"
+        },
+        "activeRecordingTab": {
+          "bgColor": "#25d366",
+          "color": "#ffffff"
+        },
+        "buttons": {
+          "borderRadius": 30,
+          "typo": {
+            "fontSize": {
+              "desktop": 16,
+              "tablet": 16,
+              "mobile": 16
+            }
+          },
+          "padding": {
+            "side": 4,
+            "top": "10px",
+            "right": "10px",
+            "bottom": "10px",
+            "left": "10px"
+          },
+          "isDisplayIcon": true,
+          "iconSize": 20,
+          "isDisplayText": true
+        },
+        "audioTab": {
+          "text": "Audio",
+          "icon": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 1024 1024\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M512 624c93.9 0 170-75.2 170-168V232c0-92.8-76.1-168-170-168s-170 75.2-170 168v224c0 92.8 76.1 168 170 168zm330-170c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8 0 140.3-113.7 254-254 254S258 594.3 258 454c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8 0 168.7 126.6 307.9 290 327.6V884H326.7c-13.7 0-24.7 14.3-24.7 32v36c0 4.4 2.8 8 6.2 8h407.6c3.4 0 6.2-3.6 6.2-8v-36c0-17.7-11-32-24.7-32H548V782.1c165.3-18 294-158 294-328.1z\"></path></svg>"
+        },
+        "screenTab": {
+          "text": "Screen",
+          "icon": "<svg stroke='currentColor' fill='currentColor' stroke-width='0' viewBox='0 0 24 24' height='1em' width='1em' xmlns='http://www.w3.org/2000/svg'><path fill='none' d='M0 0h24v24H0z'></path><path d='M20 3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h3l-1 1v2h12v-2l-1-1h3c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 13H4V5h16v11z'></path></svg>"
+        },
+        "maxWidth": "250px",
+        "borderRadius": 30
       }
     }
   },
@@ -127,7 +172,6 @@
   "style": "file:./view.css",
   "render": "file:./render.php",
   "viewScript": [
-    "file:./view.js",
-    "wp-util"
+    "file:./view.js"
   ]
 }

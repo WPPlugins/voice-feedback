@@ -1,9 +1,5 @@
 <?php
 
-function bplvfIsPremium() {
-	return  BPLVF_HAS_PRO ? vf_fs()->can_use_premium_code() : false;
-}
-
 if (!class_exists('BPLVFPlugin')) {
 
 	class BPLVFPlugin {
@@ -26,7 +22,10 @@ if (!class_exists('BPLVFPlugin')) {
 			}
 
 			wp_send_json_success([
-				'isPipe' => bplvfIsPremium()
+				'isPipe' => [
+					'isPipe'   => bplvf()->can_use_premium_code() ?? false,
+					'adminUrl' => admin_url()
+				]
 			]);
 		}
 
@@ -43,13 +42,31 @@ if (!class_exists('BPLVFPlugin')) {
 		}
 
 		public static function load_block_scripts() {
+			$title = '';
+			$id = '';
+			$blog_page_id = get_option( 'page_for_posts' );
+			if ( $blog_page_id ) {
+				$id =  $blog_page_id;
+				$title = get_the_title( $blog_page_id );
+			}else{
+				$id = get_the_ID();
+				$title = get_the_title( get_the_ID() );
+			}
+			
+			global $wp;
+			$current_url = home_url(add_query_arg([], $wp->request));
+			
 			wp_localize_script('bplvf-voice-feedback-view-script', 'voiceRecorder', [
 				'ajaxUrl' => admin_url('admin-ajax.php'),
-				'nonce' => wp_create_nonce('voice_feedback_nonce')
+				'nonce' => wp_create_nonce('voice_feedback_nonce'),
+				'source_page' => $title,
+				'source_url'  => $current_url
 			]);
 			wp_localize_script('bplvf-voice-feedback-editor-script', 'voiceRecorder', [
 				'ajaxUrl' => admin_url('admin-ajax.php'),
-				'nonce' => wp_create_nonce('voice_feedback_nonce')
+				'nonce' => wp_create_nonce('voice_feedback_nonce'),
+				'source_page' => $title,
+				'source_url'  => $current_url
 			]);
 		}
 
