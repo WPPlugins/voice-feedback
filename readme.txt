@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, shehabulislam, taninrahman, freemius
 Tags: voice message, voice recording, user feedback, audio feedback, audio recording
 Requires at least: 6.5+
 Tested up to: 6.8
-Stable tag: 1.0.3
+Stable tag: 2.0.0
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -115,10 +115,6 @@ Use the **Voice Feedback** block in Gutenberg or copy the shortcode from **Voice
 = Is it compatible with all WordPress themes? =  
 Yes. It works with all modern, well-coded themes.
 
-= Where do I report security bugs found in this plugin? =
-Please report security bugs found in the source code of the Voice Feedback plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb645-ef15-4628-91b6-de61c8ef0e78). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
-
-
 == Screenshots ==
 
 1. Collected Users Feedbacks - Voice Library 
@@ -130,6 +126,9 @@ Please report security bugs found in the source code of the Voice Feedback plugi
 7. Block Settings  
 
 == Changelog ==
+
+= 2.0.0 = 
+* Added new features and improvements
 
 = 1.0.3 = 
 * Fixed Vurnability Issues
