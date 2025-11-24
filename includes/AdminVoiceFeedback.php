@@ -22,15 +22,17 @@ class AdminVoiceFeedback {
             25    
         );
 
-        // Submenu: Dashboard
         add_submenu_page(
             'voice-feedback',
-            'Demo & Help',
-            'Demo & Help',
-            'manage_options',
-            'bplvf-dashboard',
-            [__CLASS__,'render_dashboard_page']
+            'User Feedback', 
+            'User Feedback', 
+            'manage_options', 
+            'voice-feedback', 
+            [__CLASS__, 'render_users_feedbacks_page']
         );
+    
+
+       
         
         // Submenu: Settings
         add_submenu_page(
@@ -50,6 +52,16 @@ class AdminVoiceFeedback {
             'manage_options',
             'global-feedback-settings',
             [__CLASS__, 'render_global_settings_page']
+        );
+
+         // Submenu: Dashboard
+         add_submenu_page(
+            'voice-feedback',
+            'Demo & Help',
+            'Demo & Help',
+            'manage_options',
+            'bplvf-dashboard',
+            [__CLASS__,'render_dashboard_page']
         );
     }
 

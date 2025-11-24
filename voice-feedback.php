@@ -3,7 +3,7 @@
 /**
  * Plugin Name:   Voice Feedback 
  * Description:   Send Voice feedback to the site admin on the go. User can embed the voice feedback form in the contact form by shortcode. 
- * Version:       2.0.0
+ * Version:       2.1.0
  * Author:        bPlugins
  * Author URI:    https://bplugins.com
  * License:       GPLv3
@@ -19,14 +19,14 @@ if ( function_exists( 'bplvf' ) ) {
 } else {
     define( 'BPLVF_DIR_PATH', plugin_dir_path( __FILE__ ) );
     define( 'BPLVF_DIR_URL', plugin_dir_url( __FILE__ ) );
-    define( 'BPLVF_VERSION', "2.0.0" );
+    define( 'BPLVF_VERSION', "2.1.0" );
     if ( !function_exists( 'bplvf' ) ) {
         // Create a helper function for easy SDK access.
         function bplvf() {
             global $bplvf;
             if ( !isset( $bplvf ) ) {
                 // Include Freemius SDK.
-                require_once dirname( __FILE__ ) . '/freemius/start.php';
+                require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
                 $bplvf = fs_dynamic_init( array(
                     'id'              => '19712',
                     'slug'            => 'voice-feedback',
@@ -45,6 +45,7 @@ if ( function_exists( 'bplvf' ) ) {
                     'menu'            => array(
                         'slug'        => 'voice-feedback',
                         'first-path'  => 'admin.php?page=bplvf-dashboard',
+                        'contact'     => false,
                         'support'     => false,
                         'affiliation' => false,
                     ),
@@ -61,6 +62,5 @@ if ( function_exists( 'bplvf' ) ) {
     }
     // Load Main Plugin Class
     require_once BPLVF_DIR_PATH . 'includes/class-bPlVoiceFeedback.php';
-    // Initialize the plugin
     new BPLVoiceFeedback();
 }
