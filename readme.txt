@@ -1,9 +1,9 @@
 === Voice Feedback – Collect Anonymous Voice Messages & Real User Insights Instantly ===
-Contributors: bplugins, abuhayat, shehabulislam, taninrahman, freemius  
-Tags: block, user voice feedback, feedback form, user feedback, audio feedback 
+Contributors: bplugins, abuhayat, shehabulislam, taninrahman, farazi1, freemius
+Tags: block, user voice feedback, feedback form, user feedback, audio feedback
 Requires at least: 6.5+
-Tested up to: 6.8
-Stable tag: 2.1.0
+Tested up to: 6.9
+Stable tag: 2.1.1
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -53,7 +53,7 @@ https://youtu.be/Z7yfMWb4jAI
 
 - **Position Control** – Change where your global feedback appears on the screen.
 
-- **Customization Option** - Full customizable, color, background color, text typography, resoponsiveness. 
+- **Customization Option** - Full customizable, color, background color, text typography, resoponsiveness.
 
 
 === Embed Options ===
@@ -103,33 +103,54 @@ https://youtu.be/Z7yfMWb4jAI
 
 - [3D Viewer](https://bplugins.com/products/3d-viewer/) – Display interactive 3D models on the webs.
 
+
 == Installation ==
 
-1. Upload the plugin folder to the `/wp-content/plugins/` directory, or install from the Plugins directory.
+You can install the Voice Feedback plugin in three ways.
 
-2. Activate the plugin.
+= From the WordPress Dashboard =
+1. Log in to your WordPress admin dashboard.
+2. Go to Plugins > Add New.
+3. Search for "Voice Feedback" (developed by **bPlugins**).
+4. Click Install Now.
+5. After installation, click Activate.
 
-3. A voice feedback drawer will appear automatically on your site.
+= Download & Upload =
+1. Download the Voice Feedback plugin (voice-feedback.zip).
+2. Log in to your WordPress admin dashboard.
+3. Go to Plugins > Add New.
+4. Click Upload Plugin.
+5. Select the voice-feedback.zip file and click Install Now.
+6. Activate the plugin after installation.
 
-4. Visit **Voice Library → Settings** to customize or disable the drawer.
+= Manual Installation =
+1. Download the Voice Feedback plugin.
+2. Extract the zip file.
+3. Upload the voice-feedback folder to the /wp-content/plugins/ directory using FTP or File Manager.
+4. Log in to your WordPress admin dashboard.
+5. Go to Plugins > Installed Plugins.
+6. Activate Voice Feedback from the plugins list.
 
-5. Use the **Gutenberg block** or generate a **shortcode** from the admin to place on specific pages.
+After successfully activation of voice feedback plugin, a voice feedback drawer will appear automatically on your site. Visit **Voice Library → Global Voice Feedback** to customize or disable the drawer.
+Use the **Gutenberg block** or generate a **shortcode** from the admin to place on specific pages.
+
+Enjoy
 
 == Frequently Asked Questions ==
 
-= Does this plugin collect personal data? =  
+= Does this plugin collect personal data? =
 No. It only records the voice message. No name, email, or contact information is collected.
 
-= Where can I access submitted recordings? =  
+= Where can I access submitted recordings? =
 All voice recordings are stored in the **Voice Library** admin menu, where you can play or delete them.
 
-= Can I turn off the floating voice drawer? =  
+= Can I turn off the floating voice drawer? =
 Yes. Go to **Voice Library → Settings** and disable the drawer with a single toggle.
 
-= How do I add the voice feedback to a specific post or page? =  
+= How do I add the voice feedback to a specific post or page? =
 Use the **Voice Feedback** block in Gutenberg or copy the shortcode from **Voice Library → Voice Feedbacks**.
 
-= Is it compatible with all WordPress themes? =  
+= Is it compatible with all WordPress themes? =
 Yes. It works with all modern, well-coded themes.
 
 = Where do I report security bugs found in this plugin? =
@@ -139,38 +160,38 @@ Please report security bugs found in the source code of the Voice Feedback plugi
 
 == Screenshots ==
 
-1. Collected Users Feedbacks - Voice Library 
+1. Collected Users Feedbacks - Voice Library
 2. Preview Voice Feedback
-3. Voice Feedback ShortCodes 
+3. Voice Feedback ShortCodes
 4. Add New Voice Feedback ShortCode
-5. Global Settings Page  
-6. Voice Feedback Gutenberg Block 
-7. Block Settings  
+5. Global Settings Page
+6. Voice Feedback Gutenberg Block
+7. Block Settings
 
 == Changelog ==
 
-= 2.1.0 = 
+= 2.1.0 =
 * Added new templates and improvement.
 
-= 2.0.0 = 
+= 2.0.0 =
 * Added new features and improvements
 
-= 1.0.3 = 
+= 1.0.3 =
 * Fixed Vurnability Issues
 
-= 1.0.2 = 
+= 1.0.2 =
 * Fixed Issue
 
-= 1.0.1 = 
+= 1.0.1 =
 * Updated with new features
 
-= 1.0.0 =  
+= 1.0.0 =
 * Initial release with core features: drawer, block, shortcode, admin library, and basic customization.
 
 == Upgrade Notice ==
 
-= 1.0.1 =  
+= 1.0.1 =
 Updated with new features
 
-= 1.0.0 =  
+= 1.0.0 =
 First release. Enables site visitors to record and submit voice feedback.

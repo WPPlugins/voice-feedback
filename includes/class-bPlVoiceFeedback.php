@@ -4,6 +4,7 @@ class BPLVoiceFeedback {
     protected static $shortcode_used = false;
 
     public function __construct() {
+        add_filter( 'plugin_row_meta', [$this, 'pluginRowMeta'], 10, 2 );
         add_action('init', ['BPLVF_Settings_API', 'init']);
         add_action('plugins_loaded', [__CLASS__, 'load_dependencies']);
         add_filter('the_posts', [__CLASS__, 'detect_shortcode_usage']);
@@ -25,6 +26,18 @@ class BPLVoiceFeedback {
         add_action('wp_ajax_bplvf_delete_voice_feedbacks', [$this, 'bplvf_delete_voice_feedbacks']);
         add_action('wp_ajax_nopriv_bplvf_get_all', [$this, 'bplvf_get_all']);
         add_action('wp_ajax_bplvf_get_all', [$this, 'bplvf_get_all']);
+    }
+
+    function pluginRowMeta( $plugin_meta, $plugin_file ) {
+        if ( strpos( $plugin_file, 'voice-feedback' ) !== false && time() < strtotime( '2025-12-06' ) ) {
+            $new_links = array(
+                'deal' => "<a href='https://bplugins.com/coupons/?from=plugins.php&plugin=voice-feedback' target='_blank' style='font-weight: 600; color: #146ef5;'>🎉 Black Friday Sale - Get up to 80% OFF Now!</a>"
+            );
+            
+            $plugin_meta = array_merge( $plugin_meta, $new_links );
+        }
+    
+        return $plugin_meta;
     }
 
     public static function detect_shortcode_usage($posts) {
