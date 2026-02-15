@@ -9,7 +9,6 @@ class AdminVoiceFeedback {
     
  
     public static function register_admin_menu() {
-
         
         // Top-level menu: Feedbacks
         add_menu_page(
@@ -22,6 +21,7 @@ class AdminVoiceFeedback {
             25    
         );
 
+        // Submenu: User Feedback
         add_submenu_page(
             'voice-feedback',
             'User Feedback', 
@@ -30,21 +30,18 @@ class AdminVoiceFeedback {
             'voice-feedback', 
             [__CLASS__, 'render_users_feedbacks_page']
         );
-    
-
-       
         
         // Submenu: Settings
         add_submenu_page(
             'voice-feedback',
             'Voice Settings',
-            'Voice Feedbacks Shortcodes',
+            'Voice Feedback',
             'manage_options',
             'all-voice-feedback',
             [__CLASS__, 'render_all_voice_feedback_page']
         );
 
-        // Submenu: Global Settings
+        // Submenu: Global Voice Feedback
         add_submenu_page(
             'voice-feedback',
             'Voice Setting',
@@ -54,7 +51,17 @@ class AdminVoiceFeedback {
             [__CLASS__, 'render_global_settings_page']
         );
 
-         // Submenu: Dashboard
+        // Submenu: Global Voice Feedback
+        add_submenu_page(
+            'voice-feedback',
+            'Settings',
+            'Settings',
+            'manage_options',
+            'bplvf-global-settings',
+            [__CLASS__, 'render_feedback_settings_page']
+        );
+
+        // Submenu: Dashboard
          add_submenu_page(
             'voice-feedback',
             'Demo & Help',
@@ -91,16 +98,16 @@ class AdminVoiceFeedback {
 
     // Start Global Voice Feedback Page
     public static function render_global_settings_page() {
-      ?>
-        <div class="vfd-settings-page-wrapper" 
-           id="vfdSettingsWrapper"
-           data-info='<?php echo esc_attr( wp_json_encode( [
-                'isPremium' => esc_attr(bplvf()->can_use_premium_code() ?? false),
-                'adminUrl' => admin_url(),
-            ] ) ); ?>'>
-        </div>
-      <?php
-    }
+        ?>
+          <div class="vfd-settings-page-wrapper" 
+             id="vfdSettingsWrapper"
+             data-info='<?php echo esc_attr( wp_json_encode( [
+                  'isPremium' => esc_attr(bplvf()->can_use_premium_code() ?? false),
+                  'adminUrl' => admin_url(),
+              ] ) ); ?>'>
+          </div>
+        <?php
+      }
     
     // All Voice Feedback
     public static function render_all_voice_feedback_page() {
@@ -115,12 +122,19 @@ class AdminVoiceFeedback {
         <?php
     }
 
-    // Getting Started Page
-    // public static function render_getting_started_page() {
-    //     <div id="vfdGettingStartedWrapper"></div> -->
-    // }
+    // Feedback Settings
+    public static function render_feedback_settings_page() {
+        ?>
+          <div class="vfd-settings-page-wrapper" 
+             id="bplvfFeedbackSettingsWrapper"
+             data-user="https://www.gravatar.com/avatar/<?php echo md5(strtolower(trim(get_userdata(get_current_user_id())->user_email))); ?>?s=32"
+             data-info='<?php echo esc_attr( wp_json_encode( [
+                'isPremium' => esc_attr(bplvf()->can_use_premium_code() ?? false),
+                'adminUrl' => admin_url(),
+            ] ) ); ?>'>
+          </div>
+        <?php
+      }
 
 }
-
-
 new AdminVoiceFeedback();

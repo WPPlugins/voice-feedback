@@ -2,7 +2,7 @@
   "apiVersion": 2,
   "name": "bplvf/voice-feedback",
   "title": "Voice Feedback Button",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Voice Recorder Block for Collecting Audio Feedback.",
   "category": "widgets",
   "keywords": [
