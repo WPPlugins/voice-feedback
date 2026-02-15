@@ -10,10 +10,10 @@ class AdminVoiceFeedback {
  
     public static function register_admin_menu() {
         
-        // Top-level menu: Feedbacks
+        // Top-level menu: Voice Feedback
         add_menu_page(
             'Voice Feedback',              
-            'Voice Library',             
+            'Voice Feedback',             
             'manage_options',                
             'voice-feedback',               
             [__CLASS__, 'render_users_feedbacks_page'], 
@@ -24,34 +24,34 @@ class AdminVoiceFeedback {
         // Submenu: User Feedback
         add_submenu_page(
             'voice-feedback',
-            'User Feedback', 
-            'User Feedback', 
+            'All Feedback', 
+            'All Feedback', 
             'manage_options', 
             'voice-feedback', 
             [__CLASS__, 'render_users_feedbacks_page']
         );
         
-        // Submenu: Settings
+        // Submenu: Add New Feedback
         add_submenu_page(
             'voice-feedback',
-            'Voice Settings',
-            'Voice Feedback',
+            'Add New Feedback',
+            'Add New Feedback',
             'manage_options',
             'all-voice-feedback',
             [__CLASS__, 'render_all_voice_feedback_page']
         );
 
-        // Submenu: Global Voice Feedback
+        // Submenu: Global Feedback Templates
         add_submenu_page(
             'voice-feedback',
             'Voice Setting',
-            'Global Voice Feedback',
+            'Global Feedback Templates',
             'manage_options',
             'global-feedback-settings',
             [__CLASS__, 'render_global_settings_page']
         );
 
-        // Submenu: Global Voice Feedback
+        // Submenu: Feedback Settings
         add_submenu_page(
             'voice-feedback',
             'Settings',
@@ -61,7 +61,7 @@ class AdminVoiceFeedback {
             [__CLASS__, 'render_feedback_settings_page']
         );
 
-        // Submenu: Dashboard
+        // Submenu: Demo & Help
          add_submenu_page(
             'voice-feedback',
             'Demo & Help',
@@ -87,6 +87,11 @@ class AdminVoiceFeedback {
     // Users Feedback Page
     public static function render_users_feedbacks_page() {
     ?>
+        <style>
+            #wpcontent {
+                padding: 0 !important;
+            }
+        </style>
         <div
            class="vfd-settings-page-wrapper" id="vfdUsersFeedbacksWrapper"
            data-is-premium="<?php echo esc_attr(bplvf()->can_use_premium_code() ?? false); ?>"
@@ -99,6 +104,11 @@ class AdminVoiceFeedback {
     // Start Global Voice Feedback Page
     public static function render_global_settings_page() {
         ?>
+          <style>
+            #wpcontent {
+                padding: 0 !important;
+            }
+          </style>
           <div class="vfd-settings-page-wrapper" 
              id="vfdSettingsWrapper"
              data-info='<?php echo esc_attr( wp_json_encode( [
@@ -112,6 +122,11 @@ class AdminVoiceFeedback {
     // All Voice Feedback
     public static function render_all_voice_feedback_page() {
         ?>
+        <style>
+            #wpcontent {
+                padding: 0 !important;
+            }
+        </style>
         <div
            id="allFeedbackPageWrapper" 
            data-info='<?php echo esc_attr( wp_json_encode( [
@@ -125,6 +140,11 @@ class AdminVoiceFeedback {
     // Feedback Settings
     public static function render_feedback_settings_page() {
         ?>
+          <style>
+            #wpcontent {
+                padding: 0 !important;
+            }
+          </style>
           <div class="vfd-settings-page-wrapper" 
              id="bplvfFeedbackSettingsWrapper"
              data-user="https://www.gravatar.com/avatar/<?php echo md5(strtolower(trim(get_userdata(get_current_user_id())->user_email))); ?>?s=32"

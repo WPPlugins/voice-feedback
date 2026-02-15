@@ -97,26 +97,26 @@ class BPLVoiceFeedback {
             ]);
         }
 
-        if ("voice-library_page_all-voice-feedback" === $screen) {
+        if ("voice-feedback_page_all-voice-feedback" === $screen) {
             wp_enqueue_script('bplvf-all-voice-feedback-script', BPLVF_DIR_URL. 'build/all-feedbacks.js', ['react','react-dom','wp-components'], BPLVF_VERSION, true);
             wp_enqueue_style('bplvf-all-voice-feedback-style', BPLVF_DIR_URL. 'build/all-feedbacks.css', [], BPLVF_VERSION);
     
             wp_localize_script('bplvf-all-voice-feedback-script', 'bplvfSettings', ['nonce'   => wp_create_nonce('wp_rest')]);
         }
     
-        if ("voice-library_page_global-feedback-settings" === $screen) {
+        if ("voice-feedback_page_global-feedback-settings" === $screen) {
             wp_enqueue_script('bplvf-voice-feedback-settings-script', BPLVF_DIR_URL . 'build/settings.js', ['react', 'react-dom','wp-components'], BPLVF_VERSION, true);
             wp_enqueue_style('bplvf-voice-feedback-settings-style', BPLVF_DIR_URL . 'build/settings.css', [], BPLVF_VERSION);
 
             wp_localize_script('bplvf-voice-feedback-settings-script', 'bplvfSettings', ['nonce'   => wp_create_nonce('wp_rest')]);
         }
 
-        if ("voice-library_page_bplvf-dashboard" === $screen) {
+        if ("voice-feedback_page_bplvf-dashboard" === $screen) {
             wp_enqueue_script('bplvf-dashboard-script', BPLVF_DIR_URL . 'build/admin-dashboard.js', ['react', 'react-dom','wp-components'], BPLVF_VERSION, true);
             wp_enqueue_style('bplvf-dashboard-style', BPLVF_DIR_URL . 'build/admin-dashboard.css', [], BPLVF_VERSION);
         }
 
-        if ("voice-library_page_bplvf-global-settings" === $screen) {
+        if ("voice-feedback_page_bplvf-global-settings" === $screen) {
             wp_enqueue_script('bplvf-feedback-settings-script', BPLVF_DIR_URL. 'build/feedback-settings.js', ['react','react-dom','wp-components'], BPLVF_VERSION, true);
             wp_enqueue_style('bplvf-feedback-settings-style', BPLVF_DIR_URL. 'build/feedback-settings.css', [], BPLVF_VERSION);
     

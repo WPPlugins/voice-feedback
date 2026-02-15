@@ -1,9 +1,9 @@
-=== Voice Feedback – Voice Recorder for Audio Feedback ===
-Contributors: bplugins, abuhayat, shehabulislam, taninrahman, freemius  
+=== Voice Feedback – Collect Anonymous Voice Messages & Real User Insights Instantly ===
+Contributors: bplugins, abuhayat, shehabulislam, taninrahman, farazi1, freemius  
 Tags: block, user voice feedback, feedback form, user feedback, audio feedback 
 Requires at least: 6.5+
 Tested up to: 6.9
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -14,15 +14,15 @@ Let users record and send voice feedback on your WordPress site. A simple voice 
 
 **Voice Feedback – #1 Voice Recorder Plugin for Collecting Audio Feedback in WordPress**
 
-[Voice Feedback](https://bplugins.com/products/voice-feedback/) | [Pricing](https://bplugins.com/products/voice-feedback/pricing/) | [Support](https://bplugins.com/support/)
-
-https://youtu.be/Z7yfMWb4jAI
-
 [Voice Feedback](https://bplugins.com/products/voice-feedback/) makes it easy for visitors to leave audio feedback and screen video feedback on your WordPress site. They can simply record their voice—no login or personal details needed.
 
 The plugin adds a voice recording field to your site using a floating drawer or notification/banner style or sticky button, block, or shortcode. All voice messages are saved in the admin panel, where you can listen to them, mark as resolve, manage, or delete as needed.
 
 Perfect for blogs, portfolios, education sites, product pages, or any website where collecting user feedback matters.
+
+[Voice Feedback](https://bplugins.com/products/voice-feedback/) | [Pricing](https://bplugins.com/products/voice-feedback/pricing/) | [Support](https://bplugins.com/support/)
+
+https://youtu.be/Z7yfMWb4jAI
 
 === Key Features ===
 
@@ -44,6 +44,8 @@ Perfect for blogs, portfolios, education sites, product pages, or any website wh
 
 
 == What’s New in the Pro Version? ==
+
+- **Admin Email Notifications** – Get instant email alerts when a user submits voice feedback. Customize the subject and message body, with the option to include the recorded audio file as an attachment.
 
 - **Screen Recording Option** – User can record their screen with their voice to provide clear, actionable feedback.
 
@@ -149,6 +151,9 @@ Please report security bugs found in the source code of the Voice Feedback plugi
 
 == Changelog ==
 
+= 2.2.1 - 4 Feb 2026 =
+* **update:** Improved user admin experience and settings layout for better usability.
+
 = 2.2.0 - 28 January 2026 =
 * Added admin email notifications — when a user submits voice feedback, the admin now receives an email with a custom subject and body, with the option to attach the audio file.
 * Replaced AJAX with the REST API to deliver a faster and smoother admin experience.
@@ -161,7 +166,7 @@ Please report security bugs found in the source code of the Voice Feedback plugi
 * Added new features and improvements
 
 = 1.0.3 = 
-* Fixed Vurnability Issues
+* Fixed Vulnerability Issues
 
 = 1.0.2 = 
 * Fixed Issue
@@ -173,6 +178,9 @@ Please report security bugs found in the source code of the Voice Feedback plugi
 * Initial release with core features: drawer, block, shortcode, admin library, and basic customization.
 
 == Upgrade Notice ==
+
+= 2.2.1 =
+Improved user admin experience and settings layout for better usability.
 
 = 2.2.0 =
 New features - Email notification & Optimized plugin files, performance improvement.
