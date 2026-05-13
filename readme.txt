@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, shehabulislam, taninrahman, farazi1, freemius
 Tags: block, user voice feedback, feedback form, user feedback, audio feedback 
 Requires at least: 6.5+
 Tested up to: 6.9
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -12,7 +12,7 @@ Let users record and send voice feedback on your WordPress site. A simple voice 
 
 == Description ==
 
-**Voice Feedback – #1 Voice Recorder Plugin for Collecting Audio Feedback in WordPress**
+**Voice Feedback – #1 Voice Recorder Plugin for Collecting Audio Feedback in WordPress.**
 
 [Voice Feedback](https://bplugins.com/products/voice-feedback/) makes it easy for visitors to leave audio feedback and screen video feedback on your WordPress site. They can simply record their voice—no login or personal details needed.
 
@@ -41,6 +41,10 @@ https://youtu.be/Z7yfMWb4jAI
 - **Smooth Animations** – Animated feedback forms create a polished, professional user experience.
 
 - **Lightweight and Secure** – No personal data is collected; focused only on voice-based user interaction.
+
+- **Works Across Devices** – Users can record feedback smoothly from desktop, tablet, or mobile devices.
+
+- **No Login Required** – Visitors can instantly submit feedback without registration or complicated steps.
 
 
 == What’s New in the Pro Version? ==
@@ -75,6 +79,8 @@ https://youtu.be/Z7yfMWb4jAI
 - Responsive design for mobile and desktop
 
 - Easy-to-use admin interface
+
+- Quick enable/disable controls for faster setup and testing
 
 === Ideal Use Cases ===
 
@@ -150,6 +156,9 @@ Please report security bugs found in the source code of the Voice Feedback plugi
 7. Block Settings  
 
 == Changelog ==
+
+= 2.2.2 - 5 March 2026 =
+* **Update:** Redesigned the dashboard with a modern and improved user interface, replacing the previous outdated layout.
 
 = 2.2.1 - 4 Feb 2026 =
 * **update:** Improved user admin experience and settings layout for better usability.

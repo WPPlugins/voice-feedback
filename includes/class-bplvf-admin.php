@@ -64,8 +64,8 @@ class AdminVoiceFeedback {
         // Submenu: Demo & Help
          add_submenu_page(
             'voice-feedback',
-            'Demo & Help',
-            'Demo & Help',
+            'Help & Demos',
+            __('<span style="color: #f18500;">Help & Demos</span>', "voice-feedback"),   
             'manage_options',
             'bplvf-dashboard',
             [__CLASS__,'render_dashboard_page']
@@ -76,10 +76,11 @@ class AdminVoiceFeedback {
         ?>
         <div id="bplvfAdminDashboardPageWrapper"
         data-info='<?php echo esc_attr( wp_json_encode( [
-                    'version' => BPLVF_VERSION,
-                    'isPremium' => esc_attr(bplvf()->can_use_premium_code() ?? false),
-                    'adminUrl' => admin_url()
-                ] ) ); ?>'
+					'version'    => BPLVF_VERSION,
+					'isPremium'  => bplvf()->can_use_premium_code(),
+					'hasPro'     => BPLVF_HAS_PRO,
+					'licenseActiveNonce' => wp_create_nonce( 'bPlLicenseActivation' )
+				] ) ); ?>'
         ></div>
         <?php
     }

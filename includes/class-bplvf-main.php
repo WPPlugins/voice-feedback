@@ -57,10 +57,34 @@ class BPLVoiceFeedback {
         require_once BPLVF_DIR_PATH . 'includes/class-bplvf-handle-email-notification.php';
         require_once BPLVF_DIR_PATH . 'includes/class-bplvf-handle-feedback-upload.php';
 
+        if(BPLVF_HAS_PRO) {
+            require_once BPLVF_DIR_PATH . 'includes/class-bplvf-fs-license.php';
+        }
+
         new BPLVF_Handle_Feedback_Upload();
     }
 
     public static function load_admin_scripts($screen) {
+        wp_register_style(
+            'bplvf-admin-style',
+            false,
+            [],
+            BPLVF_VERSION
+        );
+        wp_enqueue_style( 'bplvf-admin-style' );
+        $custom_css = "
+            li a:has(.fs-submenu-item.voice-feedback.pricing.upgrade-mode),
+            li a:has(.fs-submenu-item.voice-feedback.pricing.upgrade-mode):hover {
+                background-color: #2563eb !important;
+                color: transparent !important;
+            }
+            .fs-submenu-item.voice-feedback.pricing.upgrade-mode {
+                color: white;
+            }
+        ";
+
+         wp_add_inline_style( 'bplvf-admin-style', $custom_css );
+
         // Common data
         $localize_data = [
             'ajaxUrl' => admin_url('admin-ajax.php'),
@@ -112,7 +136,8 @@ class BPLVoiceFeedback {
         }
 
         if ("voice-feedback_page_bplvf-dashboard" === $screen) {
-            wp_enqueue_script('bplvf-dashboard-script', BPLVF_DIR_URL . 'build/admin-dashboard.js', ['react', 'react-dom','wp-components'], BPLVF_VERSION, true);
+            $asset_file = include BPLVF_DIR_PATH . 'build/admin-dashboard.asset.php';
+            wp_enqueue_script('bplvf-dashboard-script', BPLVF_DIR_URL . 'build/admin-dashboard.js', array_merge($asset_file['dependencies'], ['wp-util']), BPLVF_VERSION, true);
             wp_enqueue_style('bplvf-dashboard-style', BPLVF_DIR_URL . 'build/admin-dashboard.css', [], BPLVF_VERSION);
         }
 
