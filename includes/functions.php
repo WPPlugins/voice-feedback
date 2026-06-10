@@ -1,6 +1,9 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-function get_setting_value( $key, $default = null ) {
+function bplvf_get_setting_value( $key, $default = null ) {
     $values = get_option( 'settings-dashboard', [] );
     return isset( $values[ $key ] ) ? $values[ $key ] : $default;
 }
@@ -476,3 +479,51 @@ function bplvf_merge_with_defaults($global_settings = []) {
     ];
     return array_replace_recursive($attributes, $global_settings);
 }
+
+/**
+ * Get the count of unread feedback posts.
+ *
+ * @return int Number of unread feedback posts.
+ */
+function bplvf_get_unread_feedback_count() {
+    $unread_posts = get_posts([
+        'post_type'      => 'voice_recording',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'fields'         => 'ids',
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+        'meta_query'     => [
+            [
+                'key'     => 'bplvf_read',
+                'value'   => '0',
+                'compare' => '='
+            ]
+        ]
+    ]);
+    return count($unread_posts);
+}
+
+/**
+ * Mark all unread feedback posts as read.
+ */
+function bplvf_mark_all_feedback_as_read() {
+    $unread_posts = get_posts([
+        'post_type'      => 'voice_recording',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'fields'         => 'ids',
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+        'meta_query'     => [
+            [
+                'key'     => 'bplvf_read',
+                'value'   => '0',
+                'compare' => '='
+            ]
+        ]
+    ]);
+
+    foreach ($unread_posts as $post_id) {
+        update_post_meta($post_id, 'bplvf_read', 1);
+    }
+}
+

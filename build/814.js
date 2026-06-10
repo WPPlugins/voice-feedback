@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkvoice_feedback=globalThis.webpackChunkvoice_feedback||[]).push([[814],{2814:(e,a,c)=>{c.r(a),c.d(a,{default:()=>s});var l=c(1609);const s=()=>(0,l.createElement)("div",null,"Styles")}}]);
