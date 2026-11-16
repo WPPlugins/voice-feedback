@@ -1,6 +1,6 @@
 <?php
 
-class BPLVoiceFeedback {
+class BPLVF_VoiceFeedback {
 
     public function __construct() {
         add_action('init', ['BPLVF_Ajax_Controller', 'init']);
@@ -23,7 +23,9 @@ class BPLVoiceFeedback {
         require_once BPLVF_DIR_PATH . 'includes/feature/class-bplvf-handle-email-notification.php';
         require_once BPLVF_DIR_PATH . 'includes/feature/class-bplvf-handle-feedback-upload.php';
         require_once BPLVF_DIR_PATH . 'includes/feature/class-bplvf-shortcode.php'; 
+        require_once BPLVF_DIR_PATH . 'includes/feature/class-bplvf-spam-protection.php';
 
+        new BPLVF_Spam_Protection();
         new BPLVF_Handle_Feedback_Upload();
     }
 
@@ -63,7 +65,7 @@ class BPLVoiceFeedback {
 
             $user_feedbacks = array_map(function($post) {
                 $is_read = get_post_meta($post->ID, 'bplvf_read', true);
-                $unread = ($is_read === '0' || (class_exists('AdminVoiceFeedback') && in_array($post->ID, AdminVoiceFeedback::$unread_feedback_ids)));
+                $unread = ($is_read === '0' || (class_exists('BPLVF_Admin') && in_array($post->ID, BPLVF_Admin::$unread_feedback_ids)));
                 
                 $user_name = get_post_meta($post->ID, 'voice_user_name', true);
                 $user_email = get_post_meta($post->ID, 'voice_user_email', true);
@@ -130,7 +132,11 @@ class BPLVoiceFeedback {
             wp_enqueue_script('bplvf-feedback-settings-script', BPLVF_DIR_URL. 'build/feedback-settings.js', ['react','react-dom','wp-components'], BPLVF_VERSION, true);
             wp_enqueue_style('bplvf-feedback-settings-style', BPLVF_DIR_URL. 'build/feedback-settings.css', [], BPLVF_VERSION);
     
-            wp_localize_script('bplvf-feedback-settings-script', 'bplvfSettings', ['nonce'   => wp_create_nonce('wp_rest')]);
+            wp_localize_script('bplvf-feedback-settings-script', 'bplvfSettings', [
+                'nonce'         => wp_create_nonce('wp_rest'),
+                'hp_field_name' => BPLVF_Spam_Protection::get_honeypot_field_name(),
+                'spam_settings' => BPLVF_Spam_Protection::get_settings(),
+            ]);
         }
     }
 
