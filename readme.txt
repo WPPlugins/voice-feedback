@@ -1,217 +1,155 @@
-=== Voice Feedback – Audio Feedback Form, Voice Recorder & Voice Testimonials ===
-Contributors: bplugins, abuhayat, taninrahman, freemius
-Tags: voice recorder, voice message, audio comments, customer feedback, testimonials
-Requires at least: 6.6
-Tested up to: 7.1 
-Stable tag: 2.2.4
+=== Voice Feedback – Collect Anonymous Voice Messages & Real User Insights Instantly ===
+Contributors: bplugins, abuhayat, shehabulislam, taninrahman, farazi1, freemius  
+Tags: block, user voice feedback, feedback form, user feedback, audio feedback 
+Requires at least: 6.5+
+Tested up to: 7.1
+Stable tag: 2.2.5
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Voice recorder feedback form for WordPress. Visitors record audio messages, voice comments, testimonials or bug reports. No login, no typing.
+Let users record and send voice feedback on your WordPress site. A simple voice recorder plugin with playback, re-record, and admin voice library.
 
 == Description ==
 
-**Most people never fill in a feedback form. Typing is the reason.**
+**Voice Feedback – #1 Voice Recorder Plugin for Collecting Audio Feedback in WordPress**
 
-Someone spots a broken page, has a question, or wants to tell you something useful. Then they see an empty text box and close the tab. On a phone it is worse.
+[Voice Feedback](https://bplugins.com/products/voice-feedback/) makes it easy for visitors to leave audio feedback and screen video feedback on your WordPress site. They can simply record their voice—no login or personal details needed.
 
-Voice Feedback replaces that text box with a **record button**. Your visitor taps it, speaks for ten seconds, listens back, and sends. No account, no name, no email address unless you ask for one. The voice message appears in your WordPress admin with a play button next to it.
+The plugin adds a voice recording field to your site using a floating drawer or notification/banner style or sticky button, block, or shortcode. All voice messages are saved in the admin panel, where you can listen to them, mark as resolve, manage, or delete as needed.
 
-**Activate the plugin and a voice recorder is live on your site.** No API key, no external account, no setup wizard. Recordings are saved on your own server.
+Perfect for blogs, portfolios, education sites, product pages, or any website where collecting user feedback matters.
 
 [Voice Feedback](https://bplugins.com/products/voice-feedback/) | [Pricing](https://bplugins.com/products/voice-feedback/pricing/) | [Support](https://bplugins.com/support/)
 
 https://youtu.be/Z7yfMWb4jAI
 
-### Why a voice recorder beats a text box
+=== Key Features ===
 
-*   **Speaking is much faster than typing**, especially on a phone.
-*   **People say more when they talk.** A text box gets "doesn't work". A voice message gets "I clicked the download button on the pricing page and nothing happened".
-*   **You hear the tone.** Frustration, confusion and enthusiasm do not survive a one-line text field.
-*   **Anyone can use it**, including visitors who find typing slow or difficult, and older users who avoid forms entirely.
+- **Voice Recording Field for Users** – Visitors can record their voice directly from your site without needing an account.
 
-### Seven things people build with it
+- **Review Before Submit** – Users can play back their message before sending and re-record if needed.
 
-**1. A voice feedback form**
-Put a record button on any page and ask an open question. Visitors answer out loud instead of writing a paragraph.
+- **User Feedback (Admin Panel)** – All submitted voice messages are stored in an organized dashboard.
 
-**2. Voice testimonials**
-A spoken testimonial is harder to fake and easier to believe than a block of text. Ask happy customers to record thirty seconds, and collect them in the Voice Library.
+- **Playback and Management** – Admins can listen to each voice recording, mark as resolve and delete them if necessary.
 
-**3. Audio comments on blog posts**
-Add a voice comment box under your articles as an alternative, or an addition, to the standard WordPress comment form.
+- **Full Customization** – Customize every Voice Feedback instance to match your site design and workflow.
 
-**4. Voice bug reports**
-A visitor describes what they clicked, in their own words, instead of trying to write a bug ticket. You hear exactly where they got stuck.
+- **Multiple Display Options** – Automatically shows a voice feedback drawer site-wide, or add specific instances via block or shortcode.
 
-**5. Customer feedback after a purchase**
-Drop the block on a thank-you page. Ask what nearly stopped them buying. You will get answers you would never get from a star rating.
+- **Smooth Animations** – Animated feedback forms create a polished, professional user experience.
 
-**6. Course and training feedback**
-Students record their thoughts on a lesson instead of filling in a survey nobody completes.
+- **Lightweight and Secure** – No personal data is collected; focused only on voice-based user interaction.
 
-**7. A voicemail line for your website**
-Podcasters, radio shows, coaches and churches can let listeners leave a voice message, a question or a shout-out, straight from the website. No phone number needed.
+- **Spam Protection & CAPTCHA (Free)** – Protect your site from automated spam bots using Cloudflare Turnstile and Rate Limiting.
 
-### How the voice recorder works
 
-1.  A record button appears on your site, as a **floating drawer**, a **Gutenberg block**, or a **shortcode**.
-2.  The visitor records. They can **play it back and re-record** before sending, so nothing embarrassing gets submitted by accident.
-3.  The audio message is saved to your own site and listed in **Voice Library**, with a player, a resolved marker, and a delete button.
+== What’s New in the Pro Version? ==
 
-Nothing is uploaded to an external service. The recordings stay on your server.
+- **Admin Email Notifications** – Get instant email alerts when a user submits voice feedback. Customize the subject and message body, with the option to include the recorded audio file as an attachment.
 
-### Where the record button can appear
+- **Screen Recording Option** – User can record their screen with their voice to provide clear, actionable feedback.
 
-*   **Floating drawer:** shows site-wide, on by default, one toggle to switch it off.
-*   **Gutenberg block:** drops a voice recorder into any post or page.
-*   **Shortcode:** generated from the admin, for Elementor, Divi, Bricks, WPBakery, Beaver Builder, Oxygen, Breakdance and the Classic Editor.
+- **Advanced Display Triggers** – Control when global feedback appears: always show, after a limit of scroll down,  when user reaches bottom, on scroll down, when target section enters view, after X seconds, or while target section is visible.
 
-### Who it is for
+- **Hide on Scroll Up** – Automatically hide the feedback form when users scroll up for a cleaner browsing experience.
 
-*   **Agencies and freelancers:** let clients leave voice notes on a staging or review page.
-*   **SaaS, plugin and theme makers:** collect bug reports and feature requests in the user's own words.
-*   **Online shops:** hear why customers bought, or why they almost did not.
-*   **Course creators, schools and coaches:** quick spoken feedback after each lesson.
-*   **Bloggers, podcasters and creators:** audio comments, listener questions and voice testimonials.
+- **Position Control** – Change where your global feedback appears on the screen.
 
-### Free features
+- **Customization Option** - Full customizable, color, background color, text typography, resoponsiveness. 
 
-*   **Voice recording with playback and re-record.** No account needed to submit.
-*   **Anonymous feedback by default.** No name, no email, no login.
-*   **Voice Library.** Every audio message in one admin screen, with playback, resolve and delete.
-*   **Spam protection.** Cloudflare Turnstile CAPTCHA and rate limiting, free, with no add-on to buy.
-*   **Optional email gate.** Ask for a name and email before recording, if you want to be able to reply.
-*   **Full styling control.** Colours, typography, padding and button text, so the recorder matches your theme.
-*   **Mobile first.** Designed for phones, where most voice feedback is actually recorded.
-*   **No personal data collected** by default. It records a voice message and nothing else.
 
-### Voice Feedback Pro
+=== Embed Options ===
 
-Want to know the moment feedback arrives, or see what the visitor saw? Pro adds:
+- **Global Drawer Button** – Appears on all pages by default. Easily toggle on/off via the settings (Voice Feedback>Global Voice Feedback Settings) page.
 
-*   **Email notifications.** Get an email the moment an audio message arrives, with the recording attached. Customise the subject and body.
-*   **Screen recording.** The visitor records their screen along with their voice, so you see exactly what they saw. Ideal for bug reports.
-*   **Display triggers.** Show the recorder after a scroll depth, at the bottom of the page, after X seconds, or when a section comes into view.
-*   **Hide on scroll up.** Keep the page clean while people are reading.
-*   **Position control.** Place the floating button wherever you want.
-*   **Advanced customisation.** Full colour, background, typography and responsive control.
+- **Gutenberg Block** – Add a “Voice Feedback” block to any post or page.
 
-[See Pro features and pricing](https://bplugins.com/products/voice-feedback/pricing/)
+- **Shortcode Support** – Generate shortcodes for custom placement. Create and manage them from the Voice Library menu.
 
-### Coming next
+=== Settings & Controls ===
 
-*   Contact form integration with a voice field
-*   Integration with project and task management tools
+- Drawer visibility toggle
 
-### Like it? Tell us, or tell others
+- Drawer button customization (text, padding, typography)
 
-Voice Feedback is built by a small team, and every review helps other site owners find it. If it saved you time, please [leave a review on WordPress.org](https://wordpress.org/support/plugin/voice-feedback/reviews/#new-post). Found a problem or want a feature? [Contact support](https://bplugins.com/support/) and we will help.
+- Responsive design for mobile and desktop
 
-### Other plugins by bPlugins
+- Easy-to-use admin interface
 
-*   [HTML5 Audio Player](https://bplugins.com/products/html5-audio-player/): audio player plugin for WordPress.
-*   [PDF Poster](https://bplugins.com/products/pdf-poster/): a fully featured PDF viewer plugin.
-*   [StreamCast](https://bplugins.com/products/streamcast-radio-player/): a fully featured radio player plugin.
-*   [3D Viewer](https://bplugins.com/products/3d-viewer/): display interactive 3D models on the web.
+=== Ideal Use Cases ===
 
-### Help translate this plugin
+- Collect **user voice feedback** and suggestions
 
-If you speak another language, you can help, and no coding is needed:
+- Add **audio comment** or  **voice comments** capability to blog posts
 
-https://translate.wordpress.org/projects/wp-plugins/voice-feedback/
+- Enable clients to send **quick voice updates**
 
-New to translating? Start here: https://make.wordpress.org/polyglots/handbook/translating/first-steps/
+- Get spoken UX feedback or testimonials
+
+- Use as a **Voice Feedback Generator** tool
+
+- Receive spoken suggestions or bug reports
+
+
+=== Upcoming Features ===
+
+- Contact form integration with voice field
+- Integration with project/task management tools
+
+=== Check out our other WordPress Plugins ===
+- [HTML5 Audio Player](https://bplugins.com/products/html5-audio-player/) – Best audio player plugin for WordPress.
+
+- [PDF Poster](https://bplugins.com/products/pdf-poster/) – A fully-featured PDF Viewer Plugin for WordPress.
+
+- [StreamCast](https://bplugins.com/products/streamcast-radio-player/) – A fully-featured Radio Player Plugin for WordPress.
+
+- [3D Viewer](https://bplugins.com/products/3d-viewer/) – Display interactive 3D models on the webs.
 
 == Installation ==
 
-1.  Install from **Plugins → Add New** (search for **Voice Feedback** by **bPlugins**), or upload the folder to `/wp-content/plugins/`.
-2.  Activate the plugin. A floating voice recorder button appears on your site straight away.
-3.  Go to **Voice Library → Settings** to restyle it, turn on spam protection, or switch the floating button off.
-4.  To place a recorder somewhere specific, use the **Voice Feedback block** in the editor, or copy a shortcode from **Voice Library → Voice Feedbacks**.
+1. Upload the plugin folder to the `/wp-content/plugins/` directory, or install from the Plugins directory.
 
-Audio messages arrive in **Voice Library**. That is the whole setup.
+2. Activate the plugin.
 
-**Before you start:** your site must run on HTTPS. Browsers only allow microphone access on secure sites.
+3. A voice feedback drawer will appear automatically on your site.
+
+4. Visit **Voice Library → Settings** to customize or disable the drawer.
+
+5. Use the **Gutenberg block** or generate a **shortcode** from the admin to place on specific pages.
 
 == Frequently Asked Questions ==
 
-= Is this a voice recorder for WordPress? =
-Yes. It adds a browser-based voice recorder to your site that visitors use without installing anything. The recordings are saved to your own WordPress site, not to an external service.
+= Does this plugin collect personal data? =  
+No. It only records the voice message. No name, email, or contact information is collected.
 
-= How do I let visitors leave a voice message on my website? =
-Install and activate Voice Feedback. A floating record button appears on every page. Visitors tap it, record, and send. You listen to each voice message in **Voice Library** in your admin.
+= Where can I access submitted recordings? =  
+All voice recordings are stored in the **Voice Library** admin menu, where you can play or delete them.
 
-= Do visitors need an account to leave voice feedback? =
-No. There is no login, no registration and no name or email required. A visitor taps record, speaks, and sends. If you would rather know who is talking, the optional email gate asks for a name and email first.
+= Can I turn off the floating voice drawer? =  
+Yes. Go to **Voice Library → Settings** and disable the drawer with a single toggle.
 
-= Can I use this as a feedback form instead of a text form? =
-Yes, that is the point of it. It works as a standalone voice feedback form via the block or shortcode, or as a floating button on every page. Use it in place of a text feedback form, or alongside one.
+= How do I add the voice feedback to a specific post or page? =  
+Use the **Voice Feedback** block in Gutenberg or copy the shortcode from **Voice Library → Voice Feedbacks**.
 
-= Can I collect voice testimonials with it? =
-Yes. Place the block on a page, ask for a short spoken testimonial, and the recordings arrive in the Voice Library. A spoken testimonial is generally more convincing than a written one, because it is obviously a real person.
-
-= Can I add audio comments to blog posts? =
-Yes. Add the Voice Feedback block at the end of a post, or use the shortcode in your theme's template, and readers can leave a voice comment instead of typing one.
-
-= Can I use it as a voicemail for my podcast or radio show? =
-Yes. Put the block on a "Call in" or "Ask a question" page and listeners can leave voice messages from their phone or computer. You play them back in Voice Library.
-
-= Can visitors record a bug report? =
-Yes, and it is one of the most useful ways to use it. Instead of writing a ticket, the visitor describes what they clicked and what happened. Pro adds screen recording, so you see the page as they saw it.
-
-= Can visitors listen to their recording before sending it? =
-Yes. They can play it back and re-record as many times as they like. Nothing is submitted until they choose to send it.
-
-= Where are the audio messages stored? =
-On your own site. Each recording is listed in the **Voice Library** screen in your WordPress admin, with a player so you listen in place, and buttons to mark it resolved or delete it. No third-party service is involved.
-
-= Is Voice Feedback free? =
-Yes. Recording, playback, the Voice Library, the block, the shortcode, the floating button, styling, the email gate and spam protection are all free. Pro adds email notifications, screen recording, display triggers and advanced placement and styling.
-
-= Does it protect against spam? =
-Yes, and it is free. Cloudflare Turnstile CAPTCHA and rate limiting are both included in the free version, with no add-on to buy.
-
-= Can I get an email when someone leaves voice feedback? =
-Email notifications, with the audio attached, are part of the Pro version. In the free version, recordings collect in the Voice Library for you to review.
-
-= Does the voice recorder work on mobile? =
-Yes, and that is where most voice feedback actually gets recorded. Speaking is far faster than typing on a phone, so visitors are more likely to leave a message.
-
-= Which browsers support the recorder? =
-Chrome, Edge, Firefox, Safari and other modern browsers. The visitor is asked for microphone permission the first time, and the recording happens entirely in their browser.
-
-= Does it need HTTPS? =
-Yes. Browsers only allow microphone access on secure sites, so your site must run on HTTPS for the recorder to work.
-
-= The record button does nothing. What should I check? =
-First, make sure your site uses HTTPS. Second, check that the visitor allowed microphone access when the browser asked. If they blocked it once, they need to allow it again in the browser's site settings. If it still does not work, [contact support](https://bplugins.com/support/).
-
-= How do I add the voice recorder to a specific post or page? =
-Use the **Voice Feedback** block in the editor, or copy a shortcode from **Voice Library → Voice Feedbacks**. The shortcode works in page builders too.
-
-= Can I turn off the floating voice button? =
-Yes. **Voice Library → Settings**, one toggle.
-
-= Does this plugin collect personal data? =
-Not by default. It records a voice message and nothing else: no name, no email, no contact details. If you enable the optional email gate, it collects only the name and email the visitor types in.
-
-= Is it compatible with all WordPress themes? =
-Yes. It works with all modern, well-coded themes, and with Gutenberg, Elementor, Divi and other builders via the shortcode.
+= Is it compatible with all WordPress themes? =  
+Yes. It works with all modern, well-coded themes.
 
 = Where do I report security bugs found in this plugin? =
+
 Please report security bugs found in the source code of the Voice Feedback plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb645-ef15-4628-91b6-de61c8ef0e78). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
 
 == Screenshots ==
 
-1. Every voice message in one place. Play it, mark it resolved, or delete it. No downloading, no external service.
-2. What the visitor sees. Tap to record, play it back, re-record, send. No login and no typing.
-3. The Voice Feedback block, dropped into any post or page as a voice recorder.
-4. Block settings: colours, typography and button text, so the recorder matches your theme.
-5. Generate a shortcode for page builders, or anywhere the block cannot go.
-6. Create a new shortcode instance with its own styling.
-7. Global settings. Switch the floating recorder on or off, restyle it, and turn on spam protection.
+1. Collected Users Feedbacks - Voice Library 
+2. Preview Voice Feedback
+3. Voice Feedback ShortCodes 
+4. Add New Voice Feedback ShortCode
+5. Global Settings Page  
+6. Voice Feedback Gutenberg Block 
+7. Block Settings  
 
 == Changelog ==
 
@@ -228,53 +166,60 @@ Please report security bugs found in the source code of the Voice Feedback plugi
 * **Update:** Redesigned the dashboard with a modern and improved user interface, replacing the previous outdated layout.
 
 = 2.2.1 - 4 Feb 2026 =
-* **Update:** Improved user admin experience and settings layout for better usability.
+* **update:** Improved user admin experience and settings layout for better usability.
 
 = 2.2.0 - 28 January 2026 =
-* Added admin email notifications. When a user submits voice feedback, the admin now receives an email with a custom subject and body, with the option to attach the audio file.
+* Added admin email notifications — when a user submits voice feedback, the admin now receives an email with a custom subject and body, with the option to attach the audio file.
 * Replaced AJAX with the REST API to deliver a faster and smoother admin experience.
 * Optimized plugin files and improved performance and overall code readability.
 
-= 2.1.0 =
+= 2.1.0 = 
 * Added new templates and improvement.
 
-= 2.0.0 =
+= 2.0.0 = 
 * Added new features and improvements
 
-= 1.0.3 =
+= 1.0.3 = 
 * Fixed Vulnerability Issues
 
-= 1.0.2 =
+= 1.0.2 = 
 * Fixed Issue
 
-= 1.0.1 =
+= 1.0.1 = 
 * Updated with new features
 
-= 1.0.0 =
+= 1.0.0 =  
 * Initial release with core features: drawer, block, shortcode, admin library, and basic customization.
 
 == Upgrade Notice ==
 
 = 2.2.4 =
-Adds free rate limiting and Cloudflare Turnstile spam protection. No settings change, your existing recordings and styling are unchanged.
+Added completely free Rate Limit and Spam Protection CAPTCHA feature using Cloudflare Turnstile to prevent spam submissions.
 
 = 2.2.3 =
-Adds the optional Email Gate and fixes translation command crashes.
+Added Email Gate feature and fixed translation command crashes.
 
 = 2.2.1 =
-Improved admin experience and settings layout.
+Improved user admin experience and settings layout for better usability.
 
 = 2.2.0 =
-Adds admin email notifications and moves the admin to the REST API for a faster experience.
+New features - Email notification & Optimized plugin files, performance improvement.
+
+= 1.0.1 =  
+Updated with new features
+
+= 1.0.0 =  
+First release. Enables site visitors to record and submit voice feedback.
+
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
+You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository: 
 [**Voice Feedback on GitHub**](https://github.com/bPlugins/voice-feedback-wp)
 
 == External Services ==
 
-This plugin connects to the following external services. Connections are made only from the plugin's admin dashboard pages, except for Cloudflare Turnstile, which runs on the front end only when you enable spam protection.
+This plugin connects to the following external services. Connections are made only from the plugin's admin dashboard pages and are not triggered for your site's visitors on the front end.
 
 = bPlugins API =
 
@@ -294,15 +239,6 @@ This plugin connects to the following external services. Connections are made on
 * **Terms of Service:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
 * **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
 
-= Cloudflare Turnstile =
-
-* **Service:** Cloudflare Turnstile – `https://challenges.cloudflare.com`
-* **What it does:** When you enable spam protection, the visitor's browser loads the Turnstile widget and Cloudflare verifies that the submission is not automated.
-* **What data is sent:** The visitor's IP address and browser signals are sent to Cloudflare by the widget, and the resulting token is verified server-side against `https://challenges.cloudflare.com/turnstile/v0/siteverify`. This only happens when spam protection is switched on.
-* **When:** On the front end, only when a visitor submits voice feedback and Turnstile is enabled.
-* **Terms of Service:** [https://www.cloudflare.com/website-terms/](https://www.cloudflare.com/website-terms/)
-* **Privacy Policy:** [https://www.cloudflare.com/privacypolicy/](https://www.cloudflare.com/privacypolicy/)
-
 == Third-Party Libraries ==
 
 This plugin bundles the following third-party JavaScript/PHP libraries.
@@ -315,8 +251,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Purpose:** Provides opt-in usage tracking and analytics to help improve the plugin.
 
 = bpl-tools =
-
-* **Source / GitHub:** https://github.com/bPlugins/bpl-tools
-* **License:** GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* **Purpose:** Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* **External Services:** The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* Source / GitHub: https://github.com/bPlugins/bpl-tools
+* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
+* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
+* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
