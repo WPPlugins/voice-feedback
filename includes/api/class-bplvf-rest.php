@@ -29,13 +29,13 @@ class BPLVF_REST_API {
         register_rest_route('bplvf/v1', '/block', [
             'methods'  => WP_REST_Server::READABLE,
             'callback' => [$this, 'get_all_block'],
-            'permission_callback' => '__return_true'
+            'permission_callback' => [$this, 'permission']
         ]);
 
         register_rest_route('bplvf/v1', '/block/(?P<id>\d+)', [
             'methods'  => WP_REST_Server::READABLE,
             'callback' => [$this, 'get_single_block'],
-            'permission_callback' => '__return_true'
+            'permission_callback' => [$this, 'permission']
         ]);
 
         register_rest_route('bplvf/v1', '/block/(?P<id>\d+)', [
@@ -103,8 +103,11 @@ class BPLVF_REST_API {
         $title    = sanitize_text_field($request->get_param('title') ?: 'Untitled');
         $settings = $request->get_param('settings');
 
-        if (!is_array($settings)) {
-            $settings = [];
+        $settings = is_array($settings) ? self::sanitize_recursive($settings) : [];
+
+        // Only items of this plugin's own post type may be updated.
+        if ($id > 0 && get_post_type($id) !== $post_type) {
+            return new WP_Error('not_found', 'Item not found', ['status' => 404]);
         }
 
         $post_data = [
@@ -141,10 +144,10 @@ class BPLVF_REST_API {
     /**
      * GET SINGLE ITEM
      */
-    private function get_single_item($id, $meta_key, $block_name = null) {
+    private function get_single_item($id, $meta_key, $block_name = null, $post_type = 'voice_feedback') {
 
         $post = get_post($id);
-        if (!$post) {
+        if (!$post || $post->post_type !== $post_type) {
             return new WP_Error('not_found', 'Item not found', ['status' => 404]);
         }
 
@@ -210,9 +213,14 @@ class BPLVF_REST_API {
     /**
      * DELETE ITEM
      */
-    private function delete_item($id) {
+    private function delete_item($id, $post_type = 'voice_feedback') {
         if (!$id) {
             return new WP_Error('invalid_id', 'Invalid ID', ['status' => 400]);
+        }
+
+        // Never delete content that does not belong to this plugin.
+        if (get_post_type($id) !== $post_type) {
+            return new WP_Error('not_found', 'Item not found', ['status' => 404]);
         }
 
         wp_delete_post($id, true);
@@ -553,6 +561,7 @@ class BPLVF_REST_API {
      */
     public static function save_settings(WP_REST_Request $request) {
         $params = $request->get_json_params();
+        $params = is_array($params) ? $params : [];
         $defaults = self::default_settings();
 
         // --- SANITIZATION ---
@@ -757,4 +766,3 @@ class BPLVF_REST_API {
 new BPLVF_REST_API();
 
 }
-?>

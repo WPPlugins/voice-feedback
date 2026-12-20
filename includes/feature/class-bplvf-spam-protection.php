@@ -142,7 +142,7 @@ if (!class_exists('BPLVF_Spam_Protection')) {
 			}
 
 			$response = wp_remote_post(
-				'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+				'https://challenges.cloudflare.com/turnstile/v0/siteverify', // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- Server-side Turnstile token verification API (documented in readme External Services), not offloaded assets.
 				[
 					'timeout' => 5,
 					'body' => [
@@ -171,14 +171,31 @@ if (!class_exists('BPLVF_Spam_Protection')) {
 		 */
 		private static function get_client_ip(): string
 		{
+			$candidates = [];
 			if (!empty($_SERVER['HTTP_CF_CONNECTING_IP'])) {
-				return sanitize_text_field(wp_unslash($_SERVER['HTTP_CF_CONNECTING_IP']));
+				$candidates[] = sanitize_text_field(wp_unslash($_SERVER['HTTP_CF_CONNECTING_IP']));
 			}
 			if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-				$forwarded = sanitize_text_field(wp_unslash($_SERVER['HTTP_X_FORWARDED_FOR']));
-				return trim(explode(',', $forwarded)[0]);
+				$forwarded    = sanitize_text_field(wp_unslash($_SERVER['HTTP_X_FORWARDED_FOR']));
+				$candidates[] = trim(explode(',', $forwarded)[0]);
 			}
-			return sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'] ?? ''));
+			$candidates[] = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+
+			$ip = '';
+			foreach ($candidates as $candidate) {
+				// Only accept well-formed IP addresses.
+				if (false !== filter_var($candidate, FILTER_VALIDATE_IP)) {
+					$ip = $candidate;
+					break;
+				}
+			}
+
+			/**
+			 * Filters the visitor IP used for rate limiting.
+			 *
+			 * @param string $ip Detected IP address.
+			 */
+			return (string) apply_filters('bplvf_client_ip', $ip);
 		}
 
 		/**

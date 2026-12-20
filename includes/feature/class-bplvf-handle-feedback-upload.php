@@ -21,7 +21,6 @@ if(!class_exists('BPLVF_Handle_Feedback_Upload')) {
             $page_url = isset($_POST['sourceUrl']) ? esc_url_raw(wp_unslash($_POST['sourceUrl'])) : '';
             $user_name = isset($_POST['userName']) ? sanitize_text_field(wp_unslash($_POST['userName'])) : '';
             $user_email = isset($_POST['userEmail']) ? sanitize_email(wp_unslash($_POST['userEmail'])) : '';
-            // $feedback_duration = isset($_POST['feedback_duration']) ? filter_var($_POST['feedback_duration'], FILTER_SANITIZE_NUMBER_INT) : '';
         
             if (!isset($_FILES['audio']) || !isset($_FILES['audio']['error']) || (int) $_FILES['audio']['error'] !== UPLOAD_ERR_OK) {
                 wp_send_json_error('No audio file uploaded or file error.');
@@ -49,6 +48,13 @@ if(!class_exists('BPLVF_Handle_Feedback_Upload')) {
             // Use wp_handle_upload; allow webm mapping if needed
             $upload_overrides = array(
                 'test_form' => false,
+                // Only audio formats are accepted (same mappings WordPress core uses).
+                'mimes'     => array(
+                    'mp3|m4a|m4b' => 'audio/mpeg',
+                    'wav'         => 'audio/wav',
+                    'ogg|oga'     => 'audio/ogg',
+                    'webm'        => 'video/webm',
+                ),
             );
         
             require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -97,7 +103,6 @@ if(!class_exists('BPLVF_Handle_Feedback_Upload')) {
         
                 if (!is_wp_error($post_id) && $post_id) {
                     update_post_meta($post_id, 'voice_file_url', $file_url);
-                    // update_post_meta($post_id, 'feedback_duration', $feedback_duration);
                     update_post_meta($post_id, 'voice_user_info', sanitize_textarea_field($user_info));
                     update_post_meta($post_id, 'voice_user_name', sanitize_text_field($user_name));
                     update_post_meta($post_id, 'voice_user_email', sanitize_email($user_email));
@@ -113,7 +118,6 @@ if(!class_exists('BPLVF_Handle_Feedback_Upload')) {
                         'page_url'   => $page_url,
                         'user_name'  => $user_name,
                         'user_email' => $user_email,
-                        // 'duration'   => $feedback_duration,
                     ]);
 
                    

@@ -1,8 +1,23 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 class BPLVF_VoiceFeedback {
 
+    /**
+     * Admin screens that belong to this plugin.
+     */
+    const ADMIN_SCREENS = [
+        'toplevel_page_voice-feedback',
+        'voice-feedback_page_all-voice-feedback',
+        'voice-feedback_page_global-feedback-settings',
+        'voice-feedback_page_bplvf-global-settings',
+        'voice-feedback_page_bplvf-dashboard',
+    ];
+
     public function __construct() {
+        add_action('init', [__CLASS__, 'register_post_types']);
         add_action('init', ['BPLVF_Ajax_Controller', 'init']);
         add_action('init', ['BPLVF_Shortcode', 'init']);
         add_action('plugins_loaded', [__CLASS__, 'load_dependencies']);
@@ -29,7 +44,57 @@ class BPLVF_VoiceFeedback {
         new BPLVF_Handle_Feedback_Upload();
     }
 
+    /**
+     * Register the plugin's private post types.
+     *
+     * voice_recording: submitted voice messages. voice_feedback: saved shortcode
+     * instances. Neither is public, queryable or shown in the default admin UI;
+     * the plugin provides its own screens for them. Registering them does not
+     * change any data already stored by earlier versions.
+     */
+    public static function register_post_types() {
+        $common = [
+            'public'              => false,
+            'publicly_queryable'  => false,
+            'exclude_from_search' => true,
+            'show_ui'             => false,
+            'show_in_menu'        => false,
+            'show_in_nav_menus'   => false,
+            'show_in_rest'        => false,
+            'has_archive'         => false,
+            'rewrite'             => false,
+            'query_var'           => false,
+            'supports'            => [ 'title' ],
+        ];
+
+        if ( ! post_type_exists( 'voice_recording' ) ) {
+            register_post_type( 'voice_recording', array_merge( $common, [
+                'label' => __( 'Voice Recordings', 'voice-feedback' ),
+            ] ) );
+        }
+
+        if ( ! post_type_exists( 'voice_feedback' ) ) {
+            register_post_type( 'voice_feedback', array_merge( $common, [
+                'label' => __( 'Voice Feedback Forms', 'voice-feedback' ),
+            ] ) );
+        }
+    }
+
     public static function load_admin_scripts($screen) {
+        // Full-width layout, only on the plugin's own React screens.
+        if ( in_array( $screen, self::ADMIN_SCREENS, true ) && 'voice-feedback_page_bplvf-dashboard' !== $screen ) {
+            wp_register_style( 'bplvf-admin-layout', false, [], BPLVF_VERSION );
+            wp_enqueue_style( 'bplvf-admin-layout' );
+            wp_add_inline_style( 'bplvf-admin-layout', '#wpcontent { padding: 0 !important; }' );
+        }
+
+        // Everything below is only for the plugin's own screens (including Freemius pages).
+        $is_plugin_screen = is_string( $screen ) && ( 'toplevel_page_voice-feedback' === $screen || 0 === strpos( $screen, 'voice-feedback_page_' ) );
+        if ( ! $is_plugin_screen ) {
+            return;
+        }
+
+        // Styles the plugin's own "Upgrade" submenu link.
         wp_register_style(
             'bplvf-admin-style',
             false,
@@ -49,11 +114,7 @@ class BPLVF_VoiceFeedback {
 
          wp_add_inline_style( 'bplvf-admin-style', $custom_css );
 
-        // Common data
-        $localize_data = [
-            'ajaxUrl' => admin_url('admin-ajax.php'),
-            'nonce'   => wp_create_nonce('bplvf_nonce')
-        ];
+        $rest_url = esc_url_raw( rest_url( 'bplvf/v1/' ) );
 
         if ("toplevel_page_voice-feedback" === $screen) {
             
@@ -112,14 +173,14 @@ class BPLVF_VoiceFeedback {
             wp_enqueue_script('bplvf-all-voice-feedback-script', BPLVF_DIR_URL. 'build/all-feedbacks.js', ['react','react-dom','wp-components'], BPLVF_VERSION, true);
             wp_enqueue_style('bplvf-all-voice-feedback-style', BPLVF_DIR_URL. 'build/all-feedbacks.css', [], BPLVF_VERSION);
     
-            wp_localize_script('bplvf-all-voice-feedback-script', 'bplvfSettings', ['nonce'   => wp_create_nonce('wp_rest')]);
+            wp_localize_script('bplvf-all-voice-feedback-script', 'bplvfSettings', ['nonce' => wp_create_nonce('wp_rest'), 'restUrl' => $rest_url]);
         }
     
         if ("voice-feedback_page_global-feedback-settings" === $screen) {
             wp_enqueue_script('bplvf-voice-feedback-settings-script', BPLVF_DIR_URL . 'build/settings.js', ['react', 'react-dom','wp-components'], BPLVF_VERSION, true);
             wp_enqueue_style('bplvf-voice-feedback-settings-style', BPLVF_DIR_URL . 'build/settings.css', [], BPLVF_VERSION);
 
-            wp_localize_script('bplvf-voice-feedback-settings-script', 'bplvfSettings', ['nonce'   => wp_create_nonce('wp_rest')]);
+            wp_localize_script('bplvf-voice-feedback-settings-script', 'bplvfSettings', ['nonce' => wp_create_nonce('wp_rest'), 'restUrl' => $rest_url]);
         }
 
         if ("voice-feedback_page_bplvf-dashboard" === $screen) {
@@ -134,6 +195,7 @@ class BPLVF_VoiceFeedback {
     
             wp_localize_script('bplvf-feedback-settings-script', 'bplvfSettings', [
                 'nonce'         => wp_create_nonce('wp_rest'),
+                'restUrl'       => $rest_url,
                 'hp_field_name' => BPLVF_Spam_Protection::get_honeypot_field_name(),
                 'spam_settings' => BPLVF_Spam_Protection::get_settings(),
             ]);

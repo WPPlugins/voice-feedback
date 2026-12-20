@@ -12,8 +12,8 @@ if (!class_exists('BPLVF_Handle_Email_Notification')) {
 
         public static function handle($args) {
 
-            $settings = get_option(self::$option_key);
-            $email = $settings['email'];
+            $settings = get_option(self::$option_key, []);
+            $email    = ( is_array($settings) && isset($settings['email']) && is_array($settings['email']) ) ? $settings['email'] : [];
 			
 			if ( empty($email['enabled']) ) {
 				return;
@@ -23,7 +23,6 @@ if (!class_exists('BPLVF_Handle_Email_Notification')) {
             $audio_url  = isset($args['audio_url']) ? $args['audio_url'] : '';
             $page_title = isset($args['page_title']) ? $args['page_title'] : '';
             $page_url   = isset($args['page_url']) ? $args['page_url'] : '';
-            // $duration   = isset($args['duration']) ? $args['duration'] : '';
             $ip         = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
             $agent      = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
             $timestamp  = current_time('mysql');
@@ -35,7 +34,6 @@ if (!class_exists('BPLVF_Handle_Email_Notification')) {
                 '{audio_link}' => $audio_url,
                 '{ip}'         => $ip,
                 '{agent}'      => $agent,
-                // '{duration}'   => $duration,
                 '{datetime}'   => $timestamp,
                 '{user_name}'  => isset($args['user_name']) ? $args['user_name'] : '',
                 '{user_email}' => isset($args['user_email']) ? $args['user_email'] : '',
@@ -60,10 +58,15 @@ if (!class_exists('BPLVF_Handle_Email_Notification')) {
             }
 
             // Compose subject/body
-            $subject = !empty($email['subject']) ? strtr($email['subject'], $replacements) : 'New Voice Feedback';
+            $subject = !empty($email['subject']) ? wp_strip_all_tags(strtr($email['subject'], $replacements)) : __('New Voice Feedback', 'voice-feedback');
             $body_template = !empty($email['body_template']) ? $email['body_template'] : "You received a new voice feedback.\n\nPage: {page_url}\nIP: {ip}\nListen: {audio_link}";
 
-            $body = wpautop(strtr($body_template, $replacements));
+            // Visitor-supplied values are escaped before they go into the HTML email body.
+            $html_replacements = array_map('esc_html', $replacements);
+            $html_replacements['{page_url}']   = esc_url($page_url);
+            $html_replacements['{audio_link}'] = esc_url($audio_url);
+
+            $body = wpautop(strtr($body_template, $html_replacements));
 
             $headers = [
                 'Content-Type: text/html; charset=UTF-8',
@@ -81,38 +84,10 @@ if (!class_exists('BPLVF_Handle_Email_Notification')) {
             // Send email
             $sent = wp_mail($recipient, $subject, $body, $headers, $attachments);
 
-            // // Logging
-            // if (!empty($email['enable_logging'])) {
-
-            //     $log = [
-            //         'status'    => $sent ? 'sent' : 'failed',
-            //         'timestamp' => $timestamp,
-            //         'error'     => $sent ? '' : (self::$mail_error ? self::$mail_error : 'Unknown error'),
-            //         'audio'     => $audio_url,
-            //         'page_url'  => $page_url,
-            //         'duration'  => $duration,
-            //         'ip'        => $ip,
-            //         'agent'     => $agent,
-            //     ];
-
-            //     if (!isset($settings['email_logs']) || !is_array($settings['email_logs'])) {
-            //         $settings['email_logs'] = [];
-            //     }
-
-            //     array_unshift($settings['email_logs'], $log);
-            //     $settings['email_logs'] = array_slice($settings['email_logs'], 0, 100);
-
-            //     update_option(self::$option_key, $settings);
-            // }
 
             // Cleanup attachment temp file if downloaded
-            if (isset($tmp) && is_file($tmp)) {
-                $tmp_dir = sys_get_temp_dir();
-                if (strpos(realpath($tmp), realpath($tmp_dir)) === 0) {
-                    @wp_delete_file($tmp);
-                } else {
-                    @wp_delete_file($tmp);
-                }
+            if (isset($tmp) && is_string($tmp) && is_file($tmp)) {
+                wp_delete_file($tmp);
             }
         }
 

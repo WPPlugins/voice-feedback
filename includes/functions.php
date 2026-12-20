@@ -527,3 +527,123 @@ function bplvf_mark_all_feedback_as_read() {
     }
 }
 
+
+/**
+ * Text settings that are only shown as text (never used inside CSS).
+ *
+ * @return string[]
+ */
+function bplvf_text_setting_keys() {
+    return [
+        'startRecordingText',
+        'stopRecording',
+        'startScreenRecordingText',
+        'text',
+        'drawerHeadline',
+        'contentTitle',
+        'contentSubTitle',
+        'choosenSectionsIds',
+        'title',
+    ];
+}
+
+/**
+ * Allowed markup for SVG icons.
+ *
+ * @return array
+ */
+function bplvf_svg_allowed_html() {
+    $shape = [
+        'd'                 => true,
+        'fill'              => true,
+        'fill-rule'         => true,
+        'fill-opacity'      => true,
+        'clip-rule'         => true,
+        'stroke'            => true,
+        'stroke-width'      => true,
+        'stroke-linecap'    => true,
+        'stroke-linejoin'   => true,
+        'stroke-miterlimit' => true,
+        'stroke-opacity'    => true,
+        'strokewidth'       => true,
+        'opacity'           => true,
+        'transform'         => true,
+        'class'             => true,
+        'cx'                => true,
+        'cy'                => true,
+        'r'                 => true,
+        'rx'                => true,
+        'ry'                => true,
+        'x'                 => true,
+        'y'                 => true,
+        'x1'                => true,
+        'x2'                => true,
+        'y1'                => true,
+        'y2'                => true,
+        'width'             => true,
+        'height'            => true,
+        'points'            => true,
+    ];
+
+    return [
+        'svg'      => array_merge( $shape, [
+            'xmlns'               => true,
+            'viewbox'             => true,
+            'version'             => true,
+            'aria-hidden'         => true,
+            'role'                => true,
+            'focusable'           => true,
+            'preserveaspectratio' => true,
+        ] ),
+        'g'        => $shape,
+        'path'     => $shape,
+        'circle'   => $shape,
+        'ellipse'  => $shape,
+        'line'     => $shape,
+        'rect'     => $shape,
+        'polygon'  => $shape,
+        'polyline' => $shape,
+        'title'    => [],
+    ];
+}
+
+/**
+ * Sanitize block/shortcode settings before they are printed on the page.
+ *
+ * Block attributes can be edited by anyone who can edit a post, so icons are
+ * reduced to plain SVG and other values are stripped of anything that could
+ * break out of the generated CSS. Normal values (colors, sizes, labels) are
+ * left unchanged, so existing settings keep working.
+ *
+ * @param mixed  $value Settings value.
+ * @param string $key   Current key.
+ * @return mixed
+ */
+function bplvf_sanitize_block_attributes( $value, $key = '' ) {
+    if ( is_array( $value ) ) {
+        $clean = [];
+        foreach ( $value as $k => $v ) {
+            $clean[ $k ] = bplvf_sanitize_block_attributes( $v, (string) $k );
+        }
+        return $clean;
+    }
+
+    if ( ! is_string( $value ) ) {
+        return is_scalar( $value ) || null === $value ? $value : '';
+    }
+
+    if ( 'icon' === $key ) {
+        return wp_kses( $value, bplvf_svg_allowed_html() );
+    }
+
+    $value = wp_strip_all_tags( $value );
+    $value = str_replace( [ '{', '}', '<', '>', '\\' ], '', $value );
+    $value = preg_replace( '/(url|expression)\s*\(|@import/i', '', $value );
+
+    // Values used in CSS may not add extra declarations.
+    if ( ! in_array( $key, bplvf_text_setting_keys(), true ) ) {
+        $value = str_replace( ';', '', $value );
+    }
+
+    return $value;
+}

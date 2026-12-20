@@ -49,7 +49,8 @@ if(!class_exists('BPLVF_Ajax_Controller')) {
             }
         
             $id = isset($_POST['id']) ? intval(wp_unslash($_POST['id'])) : 0;
-            if (!$id) {
+            // Only voice feedback submissions can be changed here.
+            if (!$id || get_post_type($id) !== 'voice_recording') {
                 wp_send_json_error();
             }
         
@@ -68,7 +69,8 @@ if(!class_exists('BPLVF_Ajax_Controller')) {
             }
         
             $id = isset($_POST['id']) ? intval(wp_unslash($_POST['id'])) : 0;
-            if (!$id) {
+            // Only voice feedback submissions can be changed here.
+            if (!$id || get_post_type($id) !== 'voice_recording') {
                 wp_send_json_error();
             }
         

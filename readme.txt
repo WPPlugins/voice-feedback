@@ -1,9 +1,9 @@
 === Voice Feedback – Collect Anonymous Voice Messages & Real User Insights Instantly ===
-Contributors: bplugins, abuhayat, shehabulislam, taninrahman, farazi1, freemius  
-Tags: block, user voice feedback, feedback form, user feedback, audio feedback 
-Requires at least: 6.5+
-Tested up to: 7.1
-Stable tag: 2.2.5
+Contributors: bplugins, abuhayat, taninrahman, farazi1, freemius
+Tags: block, user voice feedback, feedback form, user feedback, audio feedback
+Requires at least: 6.5
+Tested up to: 7.2
+Stable tag: 2.2.6
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -12,9 +12,9 @@ Let users record and send voice feedback on your WordPress site. A simple voice 
 
 == Description ==
 
-**Voice Feedback – #1 Voice Recorder Plugin for Collecting Audio Feedback in WordPress**
+**Voice Feedback – Voice Recorder Plugin for Collecting Audio Feedback in WordPress**
 
-[Voice Feedback](https://bplugins.com/products/voice-feedback/) makes it easy for visitors to leave audio feedback and screen video feedback on your WordPress site. They can simply record their voice—no login or personal details needed.
+[Voice Feedback](https://bplugins.com/products/voice-feedback/) makes it easy for visitors to leave audio feedback on your WordPress site. They simply record their voice. No login is needed, and asking for a name and email is optional. (Screen recording is available in the Pro version.)
 
 The plugin adds a voice recording field to your site using a floating drawer or notification/banner style or sticky button, block, or shortcode. All voice messages are saved in the admin panel, where you can listen to them, mark as resolve, manage, or delete as needed.
 
@@ -34,43 +34,41 @@ https://youtu.be/Z7yfMWb4jAI
 
 - **Playback and Management** – Admins can listen to each voice recording, mark as resolve and delete them if necessary.
 
-- **Full Customization** – Customize every Voice Feedback instance to match your site design and workflow.
+- **Full Customization** – Colors, typography, spacing, icons and responsive sizes for every Voice Feedback instance.
 
-- **Multiple Display Options** – Automatically shows a voice feedback drawer site-wide, or add specific instances via block or shortcode.
+- **Multiple Display Options** – Show a voice feedback drawer, slide-in, modal, notification bar or sticky button site-wide, or add specific instances via block or shortcode.
+
+- **Display Triggers** – Show the global feedback always, after scrolling, after X seconds, when the visitor reaches the bottom of the page, or when a chosen section is in view. Optionally hide it on scroll up.
+
+- **Admin Email Notifications** – Get an email when a visitor submits voice feedback. Customize the subject and message, and optionally attach the audio file.
+
+- **Email Gate (optional)** – Ask visitors for their name and email before they submit.
 
 - **Smooth Animations** – Animated feedback forms create a polished, professional user experience.
 
-- **Lightweight and Secure** – No personal data is collected; focused only on voice-based user interaction.
-
-- **Spam Protection & CAPTCHA (Free)** – Protect your site from automated spam bots using Cloudflare Turnstile and Rate Limiting.
+- **Spam Protection & CAPTCHA** – Honeypot, rate limiting and optional Cloudflare Turnstile CAPTCHA.
 
 
-== What’s New in the Pro Version? ==
+== Pro Version ==
 
-- **Admin Email Notifications** – Get instant email alerts when a user submits voice feedback. Customize the subject and message body, with the option to include the recorded audio file as an attachment.
+The free plugin is fully functional on its own. The Pro version adds:
 
-- **Screen Recording Option** – User can record their screen with their voice to provide clear, actionable feedback.
+- **Screen Recording** – Visitors can record their screen together with their voice to give clear, actionable feedback.
 
-- **Advanced Display Triggers** – Control when global feedback appears: always show, after a limit of scroll down,  when user reaches bottom, on scroll down, when target section enters view, after X seconds, or while target section is visible.
-
-- **Hide on Scroll Up** – Automatically hide the feedback form when users scroll up for a cleaner browsing experience.
-
-- **Position Control** – Change where your global feedback appears on the screen.
-
-- **Customization Option** - Full customizable, color, background color, text typography, resoponsiveness. 
+See [Pricing](https://bplugins.com/products/voice-feedback/pricing/) for details.
 
 
 === Embed Options ===
 
-- **Global Drawer Button** – Appears on all pages by default. Easily toggle on/off via the settings (Voice Feedback>Global Voice Feedback Settings) page.
+- **Global Feedback** – Appears on all pages by default. Choose a template or turn it off in **Voice Feedback → Global Feedback Templates**.
 
-- **Gutenberg Block** – Add a “Voice Feedback” block to any post or page.
+- **Gutenberg Block** – Add a “Voice Feedback Button” block to any post or page.
 
-- **Shortcode Support** – Generate shortcodes for custom placement. Create and manage them from the Voice Library menu.
+- **Shortcode Support** – Create shortcodes for custom placement in **Voice Feedback → Add New Feedback**.
 
 === Settings & Controls ===
 
-- Drawer visibility toggle
+- Global feedback on/off toggle
 
 - Drawer button customization (text, padding, typography)
 
@@ -115,23 +113,25 @@ https://youtu.be/Z7yfMWb4jAI
 
 3. A voice feedback drawer will appear automatically on your site.
 
-4. Visit **Voice Library → Settings** to customize or disable the drawer.
+4. Visit **Voice Feedback → Global Feedback Templates** to customize or disable it.
 
-5. Use the **Gutenberg block** or generate a **shortcode** from the admin to place on specific pages.
+5. Use the **Gutenberg block**, or create a **shortcode** in **Voice Feedback → Add New Feedback**, to place it on specific pages.
+
+6. Visit **Voice Feedback → Settings** for email notifications, spam protection and privacy options.
 
 == Frequently Asked Questions ==
 
-= Does this plugin collect personal data? =  
-No. It only records the voice message. No name, email, or contact information is collected.
+= Does this plugin collect personal data? =
+Each submission stores the voice recording and the page it was sent from. For guests it also stores the visitor's IP address and browser user agent. For logged-in users it stores their username, email, user ID and display name. If you enable the optional Email Gate, the visitor's name and email are stored too. All of this stays in your own WordPress database and uploads folder. For rate limiting, a one-way hash of the IP address is kept temporarily. Please mention this in your site's privacy policy.
 
-= Where can I access submitted recordings? =  
-All voice recordings are stored in the **Voice Library** admin menu, where you can play or delete them.
+= Where can I access submitted recordings? =
+All voice recordings are stored in **Voice Feedback → All Feedback**, where you can play, resolve or delete them.
 
-= Can I turn off the floating voice drawer? =  
-Yes. Go to **Voice Library → Settings** and disable the drawer with a single toggle.
+= Can I turn off the floating voice drawer? =
+Yes. Go to **Voice Feedback → Global Feedback Templates** and turn it off with a single toggle.
 
-= How do I add the voice feedback to a specific post or page? =  
-Use the **Voice Feedback** block in Gutenberg or copy the shortcode from **Voice Library → Voice Feedbacks**.
+= How do I add the voice feedback to a specific post or page? =
+Use the **Voice Feedback Button** block in Gutenberg, or copy a shortcode from **Voice Feedback → Add New Feedback**.
 
 = Is it compatible with all WordPress themes? =  
 Yes. It works with all modern, well-coded themes.
@@ -143,7 +143,7 @@ Please report security bugs found in the source code of the Voice Feedback plugi
 
 == Screenshots ==
 
-1. Collected Users Feedbacks - Voice Library 
+1. Collected Users Feedbacks - All Feedback
 2. Preview Voice Feedback
 3. Voice Feedback ShortCodes 
 4. Add New Voice Feedback ShortCode
@@ -152,6 +152,21 @@ Please report security bugs found in the source code of the Voice Feedback plugi
 7. Block Settings  
 
 == Changelog ==
+
+= 2.2.6 - 5 December 2026 =
+* **Fix:** Plugin no longer fails to start if files are missing; a clear admin notice is shown instead.
+* **Fix:** "Requires at least" header corrected and added to the plugin header.
+* **Security:** REST and AJAX endpoints now only read, update or delete the plugin's own items, and block settings are sanitized.
+* **Security:** Visitor-supplied values are escaped in notification emails; uploads are limited to audio files.
+* **Update:** Registered the plugin's private post types.
+* **Update:** Removed the promotional admin banner and the Pro-only screen recording code from the free version.
+* **Security:** SVG icons and style values from block settings are sanitized before they are shown, so they can't inject scripts or CSS.
+* **Fix:** Google Fonts are requested only when a specific font is chosen (default font no longer contacts Google); the admin dashboard no longer loads Google Fonts.
+* **Fix:** The Help & Demos page no longer hides other plugins' and WordPress notices.
+* **Fix:** Plugin admin CSS now loads only on the plugin's own screens; menu moved to position 58 so it no longer shares Comments' position.
+* **Fix:** The shortcode only shows published feedback forms.
+* **Update:** Updated bundled libraries (wavesurfer.js, React Hot Toast, React Router, Lodash) and removed unused packages and bundled code.
+* **Update:** Readme now documents all free features, collected data, external services and libraries.
 
 = 2.2.4 - 25 June 2026 =
 * **New:** Added completely free Rate Limit and Spam Protection CAPTCHA feature using Cloudflare Turnstile to prevent spam submissions.
@@ -193,6 +208,9 @@ Please report security bugs found in the source code of the Voice Feedback plugi
 
 == Upgrade Notice ==
 
+= 2.2.6 =
+Security hardening and stability fixes. Recommended for all users.
+
 = 2.2.4 =
 Added completely free Rate Limit and Spam Protection CAPTCHA feature using Cloudflare Turnstile to prevent spam submissions.
 
@@ -214,12 +232,49 @@ First release. Enables site visitors to record and submit voice feedback.
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository: 
+The JavaScript and CSS in the `build/` folder are compiled. The uncompressed source is included in the plugin's `src/` folder, and is also on GitHub, where you can report bugs and contribute:
 [**Voice Feedback on GitHub**](https://github.com/bPlugins/voice-feedback-wp)
+
+Shared admin components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
+
+To build: run `npm install` and then `npm run build` (uses `@wordpress/scripts`).
 
 == External Services ==
 
-This plugin connects to the following external services. Connections are made only from the plugin's admin dashboard pages and are not triggered for your site's visitors on the front end.
+This plugin connects to the external services listed below. Apart from Cloudflare Turnstile (only when you enable it), connections happen only on the plugin's own admin pages, never for your site's visitors.
+
+= Cloudflare Turnstile (optional CAPTCHA) =
+
+* **Service:** Cloudflare Turnstile – `https://challenges.cloudflare.com`
+* **What it does:** Verifies that a feedback submission comes from a human.
+* **When:** Only if you enable CAPTCHA in **Voice Feedback → Settings → Spam Protection** and enter your own Turnstile keys. It is off by default.
+* **What data is sent:** The visitor's browser loads the Turnstile script from Cloudflare (`https://challenges.cloudflare.com/turnstile/v0/api.js`) when the feedback form is shown. When feedback is submitted, your server sends the Turnstile token, your secret key and the visitor's IP address to `https://challenges.cloudflare.com/turnstile/v0/siteverify`.
+* **Terms of Service:** [https://www.cloudflare.com/website-terms/](https://www.cloudflare.com/website-terms/)
+* **Privacy Policy:** [https://www.cloudflare.com/privacypolicy/](https://www.cloudflare.com/privacypolicy/) and [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/)
+
+= Google Fonts (optional) =
+
+* **Service:** Google Fonts – `https://fonts.googleapis.com` / `https://fonts.gstatic.com`
+* **What it does:** Loads a font family for the feedback form's text.
+* **When:** Only if you pick a specific font family in a typography setting. With the default font (the plugin's default), Google is never contacted.
+* **What data is sent:** The visitor's browser downloads the chosen font from Google, so Google receives the usual request data (IP address, user agent, referring page).
+* **Terms of Service:** [https://developers.google.com/terms](https://developers.google.com/terms)
+* **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+= Freemius =
+
+* **Service:** Freemius – `https://freemius.com`
+* **What it does:** Handles licensing, upgrades and checkout, plus optional usage tracking.
+* **When / what data is sent:** Usage data (site URL, WordPress and PHP versions, plugin events, admin name and email) is sent only if the administrator explicitly opts in. Opening the in-dashboard pricing/checkout page loads `https://checkout.freemius.com`.
+* **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
+* **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
+
+= bPlugins and WordPress.org media on the "Help & Demos" page =
+
+* **What it does:** The **Voice Feedback → Help & Demos** admin page shows images from `bplugins.com`, `templates.bplugins.com` and `ps.w.org`, and may embed tutorial videos from YouTube (`youtube.com`).
+* **What data is sent:** Your browser requests these files, so the hosts receive the usual request data (IP address, user agent). Nothing else is sent.
+* **When:** Only while an administrator views that page.
+* **YouTube Terms / Privacy:** [https://www.youtube.com/t/terms](https://www.youtube.com/t/terms), [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
 = bPlugins API =
 
@@ -249,6 +304,26 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **GitHub:** [https://github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 * **License:** GPLv3 – [https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt](https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt)
 * **Purpose:** Provides opt-in usage tracking and analytics to help improve the plugin.
+
+= wavesurfer.js 7.12.12 =
+* Source: https://github.com/katspaugh/wavesurfer.js
+* License: BSD-3-Clause
+* Purpose: Audio waveform display and microphone recording.
+
+= React Hot Toast 2.6.1 =
+* Source: https://github.com/timolins/react-hot-toast
+* License: MIT
+* Purpose: Success and error messages.
+
+= React Router 7.18.7 =
+* Source: https://github.com/remix-run/react-router
+* License: MIT
+* Purpose: Navigation inside the plugin's admin pages.
+
+= Lodash 4.18.1 =
+* Source: https://github.com/lodash/lodash
+* License: MIT
+* Purpose: Reading and updating nested settings.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools

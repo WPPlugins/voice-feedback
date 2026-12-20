@@ -49,11 +49,6 @@ if (!class_exists('BPLVFPlugin')) {
 			wp_localize_script('bplvf-voice-feedback-view-script', 'voiceRecorder', $recorder_data);
 			wp_localize_script('bplvf-voice-feedback-editor-script', 'voiceRecorder', $recorder_data);
 
-			wp_add_inline_script(
-				'bplvf-voice-feedback-editor-script',
-				'const bplvfIsPipeChecker = ' . wp_json_encode( bplvf()->can_use_premium_code() ) . ';',
-				'before'
-			);
 		}
 
 		public function onInit() {

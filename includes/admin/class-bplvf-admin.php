@@ -43,13 +43,13 @@ class BPLVF_Admin {
 
         // Top-level menu: Voice Feedback
         add_menu_page(
-            'Voice Feedback',              
-            'Voice Feedback' . $badge,             
+            __( 'Voice Feedback', 'voice-feedback' ),
+            __( 'Voice Feedback', 'voice-feedback' ) . $badge,            
             'manage_options',                
             'voice-feedback',               
             [__CLASS__, 'render_users_feedbacks_page'], 
             'dashicons-microphone',          
-            25    
+            58
         );
 
         // Submenu: User Feedback
@@ -96,7 +96,7 @@ class BPLVF_Admin {
          add_submenu_page(
             'voice-feedback',
             'Help & Demos',
-            __('<span style="color: #f18500;">Help & Demos</span>', "voice-feedback"),   
+            '<span style="color: #f18500;">' . esc_html__( 'Help & Demos', 'voice-feedback' ) . '</span>',   
             'manage_options',
             'bplvf-dashboard',
             [__CLASS__,'render_dashboard_page']
@@ -117,11 +117,6 @@ class BPLVF_Admin {
     // Users Feedback Page
     public static function render_users_feedbacks_page() {
     ?>
-        <style>
-            #wpcontent {
-                padding: 0 !important;
-            }
-        </style>
         <div
            class="vfd-settings-page-wrapper" id="vfdUsersFeedbacksWrapper"
            data-admin-url="<?php echo esc_url( admin_url() ); ?>"
@@ -134,11 +129,6 @@ class BPLVF_Admin {
     // Start Global Voice Feedback Page
     public static function render_global_settings_page() {
         ?>
-          <style>
-            #wpcontent {
-                padding: 0 !important;
-            }
-          </style>
           <div class="vfd-settings-page-wrapper" 
              id="vfdSettingsWrapper"
              data-info='<?php echo esc_attr( wp_json_encode( [
@@ -151,11 +141,6 @@ class BPLVF_Admin {
     // All Voice Feedback
     public static function render_all_voice_feedback_page() {
         ?>
-        <style>
-            #wpcontent {
-                padding: 0 !important;
-            }
-        </style>
         <div
            id="allFeedbackPageWrapper" 
            data-info='<?php echo esc_attr( wp_json_encode( [
@@ -168,11 +153,6 @@ class BPLVF_Admin {
     // Feedback Settings
     public static function render_feedback_settings_page() {
         ?>
-          <style>
-            #wpcontent {
-                padding: 0 !important;
-            }
-          </style>
           <div class="vfd-settings-page-wrapper" 
              id="bplvfFeedbackSettingsWrapper"
              data-user="<?php echo esc_url( get_avatar_url( get_current_user_id(), [ 'size' => 32 ] ) ); ?>"

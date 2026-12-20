@@ -56,8 +56,9 @@ if ( ! class_exists( 'BPLVF_Shortcode' ) ) {
 			$id                   = (int) $atts['id'];
 
 			$post = get_post( $id );
-			if ( ! $post || $post->post_type !== 'voice_feedback' ) {
-				return '<p>Voice Feedback not found.</p>';
+			// Only published forms of this plugin can be shown.
+			if ( ! $post || 'voice_feedback' !== $post->post_type || 'publish' !== $post->post_status ) {
+				return '<p>' . esc_html__( 'Voice Feedback not found.', 'voice-feedback' ) . '</p>';
 			}
 
 			// Get block settings (from post content)
